@@ -147,6 +147,7 @@ header{position:relative}
 .pair .current-points{margin:0 0 1.4rem;padding-left:1.2rem;color:var(--muted);font-size:14px;line-height:1.7}
 .pair .current-points li{padding-left:.2rem;margin-bottom:.65rem}
 .pair .current-points li:last-child{margin-bottom:0}
+.gallery-slide video{display:block;width:100%;height:270px;object-fit:contain}
 </style>
 <noscript><style>.gallery-slide[hidden]{display:block!important;margin-top:20px}/* Scroll reveals preserve layout and native scrolling. */
 .scroll-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
@@ -228,11 +229,25 @@ header{position:relative}
     <p>A 3D-printed, nine-part parallel-jaw gripper producing 17.7&nbsp;N of grip force from a 6V servo through a three-gear, 1.5:1 reduction. A six-point parametric FEA study on jaw thickness and geometry cut mass by 47.5% while holding a 4.86&times; factor of safety, backed by a regression model predicting stress and displacement under load.</p>
     <p class="stack">Fusion 360 &middot; FEA &middot; 3D printing &middot; GD&amp;T &middot; ASME Y14.5</p>
     <div class="media-row exploration-media">
-      <figure class="m exploration-video" style="width:20rem">
-        <video controls muted playsinline preload="metadata" aria-label="Mechanical gripper assembly and motion in Fusion" src="media/gripper-assembly.mp4"></video>
-        <figcaption>Gripper assembly and motion in Fusion.</figcaption>
-      </figure>
-      <div class="project-gallery" data-autoplay="5000" role="region" aria-roledescription="carousel" aria-label="Mechanical gripper prototype and FEA results">
+      <div class="project-gallery" data-autoplay="10000" data-control-label="gripper videos" role="region" aria-roledescription="carousel" aria-label="Mechanical gripper simulation and prototype videos">
+        <div class="gallery-stage">
+          <figure class="gallery-slide" data-label="Simulation" role="group" aria-roledescription="slide" aria-label="1 of 2: Gripper simulation">
+            <video controls muted playsinline preload="metadata" aria-label="Mechanical gripper assembly and motion in Fusion" src="media/gripper-assembly.mp4"></video>
+            <figcaption>Gripper assembly and motion in Fusion.</figcaption>
+          </figure>
+          <figure class="gallery-slide" data-label="Prototype" role="group" aria-roledescription="slide" aria-label="2 of 2: Physical gripper demonstration" hidden>
+            <video controls muted playsinline preload="metadata" aria-label="Physical gripper prototype opening and closing" src="media/gripper-prototype-demo.mp4"></video>
+            <figcaption>Physical gripper prototype in action.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-controls" hidden>
+          <button type="button" class="gallery-prev" aria-label="Previous gripper video">←</button>
+          <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 2 · Simulation</span>
+          <button type="button" class="gallery-play" aria-label="Pause gripper videos">Ⅱ</button>
+          <button type="button" class="gallery-next" aria-label="Next gripper video">→</button>
+        </div>
+      </div>
+      <div class="project-gallery" data-autoplay="5000" data-control-label="gripper images" role="region" aria-roledescription="carousel" aria-label="Mechanical gripper prototype and FEA results">
         <div class="gallery-stage">
           <figure class="gallery-slide" data-label="Stress" role="group" aria-roledescription="slide" aria-label="1 of 3: Von Mises stress">
             <a href="media/gripper-stress-result.png" target="_blank" rel="noopener" aria-label="Enlarge gripper stress plot (opens in a new tab)"><img loading="lazy" src="media/gripper-stress-result.png" alt="Fusion von Mises stress plot of the gripper jaw, showing a maximum of 5.877 MPa."></a>
@@ -350,13 +365,25 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
   var stopped = motion.matches || location.hash === '#edit';
   var visible = !('IntersectionObserver' in window);
   var timer = null;
+  function syncVideo() {
+    gallery.querySelectorAll('video').forEach(function (video) {
+      if (!visible || document.hidden || location.hash === '#edit') video.pause();
+    });
+    if (!stopped && visible && !document.hidden && location.hash !== '#edit') {
+      slides[current].querySelectorAll('video').forEach(function (video) {
+        var playback = video.play();
+        if (playback && playback.catch) playback.catch(function () {});
+      });
+    }
+  }
   function syncTimer() {
     if (timer !== null) clearInterval(timer);
     timer = null;
     if (!autoplay) return;
-    if (play) { play.textContent = stopped ? '▶' : 'Ⅱ'; play.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + ' gripper slideshow'); }
+    if (play) { play.textContent = stopped ? '▶' : 'Ⅱ'; play.setAttribute('aria-label', (stopped ? 'Play ' : 'Pause ') + (gallery.getAttribute('data-control-label') || 'gripper slideshow')); }
     gallery.querySelector('.gallery-count').setAttribute('aria-live', stopped ? 'polite' : 'off');
     if (!stopped && visible && !document.hidden && location.hash !== '#edit') timer = setInterval(function () { show(current + 1); }, autoplay);
+    syncVideo();
   }
   function stop() { stopped = true; syncTimer(); }
   function manual(index) { if (autoplay) stop(); show(index); }
@@ -364,7 +391,9 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
     slides[current].querySelectorAll('video').forEach(function (video) { video.pause(); });
     current = (index + slides.length) % slides.length;
     slides.forEach(function (slide, i) { slide.hidden = i !== current; });
+    slides[current].querySelectorAll('video').forEach(function (video) { video.currentTime = 0; });
     gallery.querySelector('.gallery-count').textContent = (current + 1) + ' / ' + slides.length + ' · ' + labels[current];
+    if (autoplay) syncVideo();
   }
   gallery.querySelector('.gallery-prev').addEventListener('click', function () { manual(current - 1); });
   gallery.querySelector('.gallery-next').addEventListener('click', function () { manual(current + 1); });
@@ -380,6 +409,7 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
     if (play) play.addEventListener('click', function () { stopped = !stopped; syncTimer(); });
     gallery.addEventListener('focusin', function (event) { if (event.target !== play) stop(); });
     gallery.querySelectorAll('.gallery-slide a').forEach(function (link) { link.addEventListener('click', stop); });
+    gallery.querySelectorAll('video').forEach(function (video) { video.addEventListener('pointerdown', stop); video.addEventListener('keydown', stop); });
     document.addEventListener('visibilitychange', syncTimer);
     window.addEventListener('hashchange', function () { if (location.hash === '#edit') stop(); });
     motion.addEventListener('change', function (event) { if (event.matches) stop(); });
@@ -537,6 +567,7 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
 </script>
 </body>
 </html>
+
 
 
 
