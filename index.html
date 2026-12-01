@@ -1,426 +1,254 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anvesh Reddy</title>
-<meta name="description" content="Anvesh Reddy — engineering mechanics student at UIUC interested in robotics.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Anvesh Reddy — Engineering Mechanics at UIUC. Robotics research, mechanical design, and autonomous systems."><title>Anvesh Reddy</title><style>body{margin:0;background:#000}#anv-arsenal{max-width:1440px;margin:auto}html.edit [contenteditable]:focus{outline:1px solid #aaa}#bar{position:fixed;bottom:12px;left:12px;right:12px;z-index:100;background:#222;color:#eee;padding:12px;display:flex;gap:12px;align-items:center;font:13px Arial}#bar button{padding:10px}html.edit figure.m{resize:horizontal;overflow:auto}.ui-btn{cursor:pointer}</style><style>#anv-arsenal .detail-video{display:block;width:100%;max-height:560px;margin-top:20px;background:#000}#anv-arsenal .current-grid figure.m{margin:0}</style></head><body>
+<div id="anv-arsenal" style="--img-research:url(media/portfolio-research.jpg);--img-community:url(media/portfolio-community.jpg)">
+<nav><a class="mark" href="https://anv.red/">a/r<span>®</span></a><div class="navigation"><button data-view="work" aria-pressed="true">Work</button><button data-view="experience" aria-pressed="false">Experience</button><button data-view="about" aria-pressed="false">About</button></div><a class="resume" href="resume.pdf">Résumé ↗</a></nav>
+<header><h1>Anvesh Reddy</h1><div class="intro"><p>Engineering Mechanics · University of Illinois Urbana-Champaign</p></div></header>
+<section data-panel="work" id="projects">
+<section class="currently-at" aria-labelledby="current-heading">
+<div class="current-heading"><span class="small">01</span><h2 id="current-heading">Currently at</h2></div>
+<div class="current-grid">
+<article><figure class="m"><img class="current-media" src="media/portfolio-current-research.jpg" alt="ALOHA robot research preview"></figure><span class="small">RESEARCH</span><h3>Derek Hoiem<br>Computer Vision Lab</h3><p class="current-role">Undergraduate Researcher</p><p>Investigating VLA and world action models for robot self-learning, with VLM-based trajectory reward labeling.</p><div class="current-tools">VLA · VLM · ALOHA · Isaac Sim · MuJoCo</div><details><summary>Research details <span>+</span></summary><p>Investigating π0.5 and DreamZero as potential backbones for robot self-learning.</p><p>Using ALOHA rollouts and simulation data to identify partially successful sub-trajectories and assign rewards, including within failed trials.</p></details></article>
+<article><figure class="m"><img class="current-media" src="media/hand-images-coming-soon.png" alt="Hand project images to be added soon"></figure><span class="small">ROBOTICS</span><h3>SigRobotics</h3><p class="current-role">K1 Booster Mechanical Lead</p><p>Developing a five-finger tendon-driven hand with articulated finger and thumb mechanisms.</p><div class="current-tools">Mechanism design · Tendon actuation · 3D printing</div><details><summary>Design details <span>+</span></summary><p>Developing printable components and integrating actuation and sensing with the palm, forearm, and electrical teams.</p><p>Building test setups to characterize grip force, range of motion, and compliance under varying payloads.</p></details></article>
+</div>
+</section>
 <style>
-:root{
-  --bg:#fafaf8; --fg:#141414; --muted:#6b6b66; --rule:#e4e3dd; --accent:#c8321f;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--fg);
-  font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-.wrap{max-width:46rem; margin:0 auto; padding:4rem 1.25rem 7rem}
-
-h1{font-size:2.4rem; line-height:1.1; letter-spacing:-.02em; margin:0 0 .6rem}
-.lede{font-size:1.15rem; color:var(--muted); margin:0 0 1rem}
-.links{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin:0}
-a{color:var(--fg); text-decoration-color:var(--accent); text-underline-offset:3px}
-a:hover{color:var(--accent)}
-
-section{margin-top:3.5rem}
-h2{
-  font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--muted); margin:0 0 1.4rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule);
-}
-h4.group{
-  font-size:.85rem; font-weight:600; color:var(--accent);
-  letter-spacing:.04em; margin:2rem 0 1rem;
-}
-h4.group:first-of-type{margin-top:0}
-h3{font-size:1.2rem; line-height:1.3; margin:0 0 .35rem}
-.tag{
-  font-size:.7rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--accent); margin-left:.5rem; white-space:nowrap; vertical-align:middle;
-}
-article{margin-bottom:2.2rem}
-article p{margin:.2rem 0 .5rem}
-.stack{color:var(--muted); font-size:.9rem}
-
-.pair{display:grid; grid-template-columns:1.2fr 1fr; gap:2rem}
-@media (max-width:600px){ .pair{grid-template-columns:1fr} }
-
-.media-row{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.8rem}
-.media-row:not(:has(figure)){display:none}
-figure.m{
-  margin:0; position:relative; max-width:100%;
-  background:#fff; border:1px solid var(--rule);
-}
-figure.m img, figure.m video{display:block; width:100%; height:auto}
-
-dl.facts{display:grid; grid-template-columns:8rem 1fr; gap:.4rem 1rem; margin:0}
-dt{color:var(--muted)}
-dd{margin:0}
-@media (max-width:480px){ dl.facts{grid-template-columns:1fr; gap:0} dd{margin-bottom:.7rem} }
-
-/* ---------- Edit mode (only active at #edit) ---------- */
-html.edit [contenteditable]{outline:none; border-radius:3px}
-html.edit [contenteditable]:hover{background:rgba(200,50,31,.06)}
-html.edit [contenteditable]:focus{background:rgba(200,50,31,.10); box-shadow:0 0 0 2px rgba(200,50,31,.35)}
-html.edit .media-row{display:flex; min-height:2.2rem; align-items:flex-start}
-html.edit figure.m{resize:horizontal; overflow:hidden; min-width:5rem}
-.ui-btn{
-  font:600 12px system-ui,sans-serif; border:1px solid var(--rule); background:#fff;
-  color:var(--fg); border-radius:6px; padding:.3rem .6rem; cursor:pointer;
-}
-.ui-btn:hover{border-color:var(--accent); color:var(--accent)}
-figure.m .ui-btn{position:absolute; top:6px; z-index:2; opacity:0}
-figure.m .rep{left:6px}
-figure.m .del{right:6px}
-html.edit figure.m:hover .ui-btn{opacity:1}
-#bar{
-  position:fixed; left:0; right:0; bottom:0; z-index:10; display:flex; flex-wrap:wrap;
-  align-items:center; gap:.6rem 1rem; padding:.7rem 1rem; background:#141414; color:#fff;
-  font:13px/1.4 system-ui,sans-serif;
-}
-#bar span{flex:1 1 18rem; opacity:.85}
-#bar .ui-btn{background:#fff}
-#bar .primary{background:var(--accent); color:#fff; border-color:var(--accent)}
-
-:root{--bg:#f7f7f2;--fg:#202822;--muted:#61695f;--rule:#d9ded4;--accent:#a83926}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}body{font:16px/1.7 "Segoe UI",sans-serif}.wrap{max-width:1040px;padding:0 40px 30px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:27px 0;border-bottom:1px solid var(--rule)}nav div{display:flex;gap:28px}nav a{font-size:13px;text-decoration:none}.wordmark{font-size:22px;font-weight:800;letter-spacing:-1px}.wordmark span,.name-dot{color:var(--accent)}
-header{padding:88px 0 65px;max-width:850px}.eyebrow,.project-label{font:600 11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--accent)}.eyebrow{margin:0 0 24px}h1{font-size:clamp(48px,7.8vw,84px);font-weight:600;letter-spacing:-.065em;margin-bottom:22px;line-height:1.05}.lede{font-size:clamp(22px,3vw,32px);line-height:1.35;letter-spacing:-.025em;color:var(--fg);margin-bottom:20px}.name-accent{color:var(--accent)}.intro-note{max-width:540px;color:var(--muted);font-size:14px;margin-bottom:23px}.links{gap:24px}.links a{font-size:13px;text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}.links a:after{content:' ↗';color:var(--accent)}
-section{margin-top:34px}h2{display:flex;justify-content:space-between;font:500 11px/1.5 Consolas,monospace;letter-spacing:.08em;padding-bottom:14px;margin-bottom:28px}h2 span:last-child{text-transform:none;letter-spacing:0;color:var(--muted)}.pair{gap:38px;grid-template-columns:1fr 1fr}.pair article{margin-bottom:25px}.pair h3{font-size:18px;letter-spacing:-.02em;max-width:330px}.pair p{font-size:14px;color:var(--muted)}.tag{display:block;margin:9px 0 12px;font:500 10px Consolas,monospace}.tag:before{content:'● ';font-size:9px;color:#52764a}
-#projects{margin-top:35px}#projects article{padding:8px 0 34px;margin-bottom:28px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;column-gap:50px}#projects h3{font-size:29px;font-weight:600;letter-spacing:-.04em;line-height:1.2;grid-column:1;max-width:360px}#projects .project-label{grid-column:1;margin-bottom:13px}#projects article>p:not(.project-label):not(.stack){grid-column:2;grid-row:2 / span 2;font-size:14px;color:var(--muted);margin:0}#projects .stack{grid-column:2;font:11px/1.8 Consolas,monospace;margin-top:20px}#projects .media-row{grid-column:1 / -1}.metrics{display:flex;gap:23px;grid-column:1;align-self:start;margin-top:25px}.metrics span{font-size:10px;color:var(--muted)}.metrics strong{display:block;font:500 25px/1.2 Consolas,monospace;color:var(--accent);margin-bottom:8px}
-dl.facts{font-size:14px;grid-template-columns:155px 1fr;gap:12px 24px;margin:34px 0 55px}.contact{padding:40px 0 55px;border-top:1px solid var(--rule)}.contact .eyebrow{margin-bottom:15px}.contact h2{display:block;border:0;text-transform:none;letter-spacing:-.035em;font:500 35px/1.2 "Segoe UI",sans-serif;color:var(--fg);padding:0;margin:0 0 15px}.contact>a{font-size:17px;text-decoration:none}.contact>a span{color:var(--accent);margin-left:15px}footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding:20px 0 0;color:var(--muted);font-size:11px}footer a{text-decoration:none}.skip{position:absolute;left:16px;top:-100px;background:var(--fg);color:white;padding:10px;z-index:20}.skip:focus{top:10px}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-@media(max-width:700px){.wrap{padding:0 23px 24px}nav div{gap:12px 18px;flex-wrap:wrap;justify-content:flex-end}nav{gap:20px}header{padding:60px 0 38px}.pair{grid-template-columns:1fr;gap:10px}#projects article{display:block;padding-bottom:30px;margin-bottom:28px}#projects h3{font-size:28px;max-width:none}#projects article>p:not(.project-label):not(.stack){margin-top:24px}.metrics{margin-top:22px;margin-bottom:24px;gap:28px}h2 span:last-child{display:none}dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:15px}footer span:nth-child(2){display:none}.desktop-break{display:none}.contact h2{font-size:30px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-
-.pair .media-row{margin-top:20px}.pair figure.m{width:100%;border:0;background:#eeefe8}.pair figure.m img,.pair figure.m video{width:100%;height:240px;object-fit:contain}#projects .media-row{margin-top:24px;gap:16px}#projects .media-row figure.m{flex:1;min-width:0;width:calc(50% - 8px)!important;border:0;background:#eeefe8}#projects figure.m img,#projects figure.m video{height:270px;object-fit:contain}video{background:#eeefe8}@media(max-width:700px){#projects .media-row{display:block}#projects .media-row figure.m{width:100%!important;margin-top:12px}.pair figure.m img,.pair figure.m video{height:220px}}
-
-#projects article.exploration-project>p.project-source{grid-column:2;grid-row:auto;font-size:12px;margin-top:12px}
-.exploration-media{align-items:flex-start}.project-gallery{flex:1;min-width:0;width:calc(50% - 8px)}.gallery-slide{margin:0}.gallery-slide[hidden],.gallery-controls[hidden]{display:none!important}.gallery-slide>a{display:block;width:100%;height:270px;background:#eeefe8}.gallery-slide img{display:block;width:100%;height:100%;object-fit:contain}.gallery-slide a:focus-visible{outline-offset:3px}.gallery-slide figcaption,.exploration-video figcaption{font-size:11px;line-height:1.6;color:var(--muted);min-height:44px;padding-top:12px;background:var(--bg)}.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}.gallery-controls button{width:44px;height:44px;border:1px solid var(--rule);background:transparent;color:var(--fg);font:20px system-ui;cursor:pointer;border-radius:50%}.gallery-controls button:hover{border-color:var(--accent);color:var(--accent)}.gallery-count{font:11px Consolas,monospace;color:var(--muted)}
-@media(max-width:700px){.exploration-media .project-gallery{width:100%;margin-top:16px}.gallery-slide figcaption,.exploration-video figcaption{min-height:0}}
-
-
-#gantry-stacking-preview{--gantry-bg:#f7f7f2;--gantry-ink:#202822;--gantry-muted:#61695f;--gantry-accent:#a83926;max-width:460px;margin:auto;background:var(--gantry-bg);padding:20px 12px 8px}
-#gantry-stacking-preview .rig-svg{display:block;width:100%;height:auto;pointer-events:none}
-#gantry-stacking-preview line,#gantry-stacking-preview rect{vector-effect:non-scaling-stroke}
-#gantry-stacking-preview .rail{stroke:var(--gantry-ink);stroke-width:2;opacity:.6;stroke-linecap:round}
-#gantry-stacking-preview .ground{stroke:var(--gantry-ink);stroke-width:2;opacity:.4;stroke-dasharray:11 9;stroke-linecap:round;animation:gantry-conveyor 15s cubic-bezier(.5,0,.4,1) infinite}
-#gantry-stacking-preview .carriage{fill:var(--gantry-bg);stroke:var(--gantry-ink);stroke-width:2;opacity:.9}
-#gantry-stacking-preview .mast{fill:var(--gantry-ink);opacity:.5}
-#gantry-stacking-preview .block{fill:var(--gantry-bg);stroke:var(--gantry-ink);stroke-width:2;opacity:.85}
-#gantry-stacking-preview .grip{fill:var(--gantry-accent)}
-#gantry-stacking-preview .head{animation:gantry-head 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .tool{animation:gantry-tool 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .finger-l{animation:gantry-left 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .finger-r{animation:gantry-right 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .block-a{animation:gantry-a 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .block-b{animation:gantry-b 15s cubic-bezier(.45,0,.35,1) infinite}
-#gantry-stacking-preview .block-c{animation:gantry-c 15s cubic-bezier(.45,0,.35,1) infinite}
-@media(prefers-reduced-motion:reduce){#gantry-stacking-preview *{animation-play-state:paused!important}}
-@keyframes gantry-head{
-  0%,10%{transform:translateX(110px)}16.67%,22.67%{transform:translateX(330px)}
-  26.67%,36.67%{transform:translateX(110px)}43.33%,49.33%{transform:translateX(330px)}
-  53.33%,63.33%{transform:translateX(110px)}70%,76%{transform:translateX(330px)}80%,100%{transform:translateX(110px)}
-}
-@keyframes gantry-tool{
-  0%{transform:translateY(52px)}4%,6%{transform:translateY(187px)}10%,16.67%{transform:translateY(52px)}
-  20.67%,22.67%{transform:translateY(247px)}26.67%{transform:translateY(52px)}30.67%,32.67%{transform:translateY(217px)}
-  36.67%,43.33%{transform:translateY(52px)}47.33%,49.33%{transform:translateY(217px)}53.33%{transform:translateY(52px)}
-  57.33%,59.33%{transform:translateY(247px)}63.33%,70%{transform:translateY(52px)}74%,76%{transform:translateY(187px)}80%,100%{transform:translateY(52px)}
-}
-@keyframes gantry-left{0%,4%{transform:translateX(0)}6%,20.67%{transform:translateX(4px)}22.67%,30.67%{transform:translateX(0)}32.67%,47.33%{transform:translateX(4px)}49.33%,57.33%{transform:translateX(0)}59.33%,74%{transform:translateX(4px)}76%,100%{transform:translateX(0)}}
-@keyframes gantry-right{0%,4%{transform:translateX(0)}6%,20.67%{transform:translateX(-4px)}22.67%,30.67%{transform:translateX(0)}32.67%,47.33%{transform:translateX(-4px)}49.33%,57.33%{transform:translateX(0)}59.33%,74%{transform:translateX(-4px)}76%,100%{transform:translateX(0)}}
-@keyframes gantry-a{0%,6%{transform:translate(0,0)}10%{transform:translate(0,-135px)}16.67%{transform:translate(220px,-135px)}20.67%,80%{transform:translate(220px,60px)}100%{transform:translate(0,60px)}}
-@keyframes gantry-b{0%,32.67%{transform:translate(0,0)}36.67%{transform:translate(0,-165px)}43.33%{transform:translate(220px,-165px)}47.33%,80%{transform:translate(220px,0)}100%{transform:translate(0,0)}}
-@keyframes gantry-c{0%,59.33%{transform:translate(0,0)}63.33%{transform:translate(0,-195px)}70%{transform:translate(220px,-195px)}74%,80%{transform:translate(220px,-60px)}100%{transform:translate(0,-60px)}}
-@keyframes gantry-conveyor{0%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:220}}
-
-header{position:relative}
-#gantry-stacking-preview{--gantry-bg:var(--bg);--gantry-ink:var(--fg);--gantry-muted:var(--muted);--gantry-accent:var(--accent);position:absolute;right:-110px;top:132px;width:400px;padding:0;margin:0;background:transparent}
-@media(max-width:1039px){#gantry-stacking-preview{right:0;width:300px}}
-@media(max-width:900px){#gantry-stacking-preview{display:none}}
-
-/* Scroll reveals preserve layout and native scrolling. */
-.scroll-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.scroll-reveal.is-pending{opacity:0;transform:translateY(24px)}
-.scroll-reveal:focus-within{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-pending{opacity:1;transform:none;transition:none}}
-.pair .current-points{margin:0 0 1.4rem;padding-left:1.2rem;color:var(--muted);font-size:14px;line-height:1.7}
-.pair .current-points li{padding-left:.2rem;margin-bottom:.65rem}
-.pair .current-points li:last-child{margin-bottom:0}
-.gallery-slide video{display:block;width:100%;height:270px;object-fit:contain}
+#anv-arsenal .currently-at{padding:26px 0 52px;border-top:1px solid #292929}
+#anv-arsenal .current-heading{display:flex;align-items:baseline;gap:17px;margin-bottom:26px}
+#anv-arsenal .current-heading h2{font-size:34px;margin:0;letter-spacing:-1px}
+#anv-arsenal .current-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px}
+#anv-arsenal .current-grid article{min-width:0;border-top:1px solid #333;padding-top:22px}
+#anv-arsenal .current-grid h3{font:500 27px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.8px;color:#eee;margin:17px 0 13px;min-height:65px}
+#anv-arsenal .current-grid p{font-size:13px;line-height:1.75;color:#aaa;margin:0 0 15px;max-width:390px}
+#anv-arsenal .current-grid .current-role{color:#ddd;font-size:12px;margin-bottom:19px}
+#anv-arsenal .current-tools{font-size:11px;line-height:1.8;color:#999;min-height:40px}
+#anv-arsenal .current-grid details{margin-top:15px}
+#anv-arsenal .current-grid summary{font-size:12px}
+#anv-arsenal .current-grid details p{margin-bottom:14px}
+@media(max-width:600px){#anv-arsenal .current-grid{grid-template-columns:1fr;gap:30px}#anv-arsenal .current-grid h3{min-height:0;font-size:25px}#anv-arsenal .currently-at{padding-bottom:38px}#anv-arsenal .current-tools{min-height:0}#anv-arsenal .current-heading h2{font-size:30px}}
+#anv-arsenal .index{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){#anv-arsenal .index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<noscript><style>.gallery-slide[hidden]{display:block!important;margin-top:20px}/* Scroll reveals preserve layout and native scrolling. */
-.scroll-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.scroll-reveal.is-pending{opacity:0;transform:translateY(24px)}
-.scroll-reveal:focus-within{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-pending{opacity:1;transform:none;transition:none}}
-</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a><div class="wrap">
-<nav aria-label="Main navigation"><a class="wordmark" href="#">AR<span>.</span></a><div><a href="#projects">Projects</a><a href="#background">About</a><a href="communities.html">Experiences</a><a href="mailto:anveshr2@illinois.edu">Contact ↗</a></div></nav>
 
-<header><p class="eyebrow">ENGINEERING MECHANICS · UIUC</p>
-  <h1><span class="name-accent">Anv</span>esh <span class="name-accent">Red</span>dy<span class="name-dot">.</span></h1>
-  <p class="lede">Building at the intersection of<br class="desktop-break"> mechanics, robotics, and autonomy.</p>
-  <p class="intro-note">Engineering Mechanics &amp; CS student at UIUC, interested in robotics and startups. Here&#8217;s some of my work.</p><p class="links">
-    <a href="mailto:anveshr2@illinois.edu">Email</a>
-    <a href="https://github.com/anvi-red">GitHub</a>
-    <a href="https://www.linkedin.com/in/anveshr2/">LinkedIn</a><a href="resume.pdf">Résumé</a>
-    
-  </p>
-<div id="gantry-stacking-preview">
-  <svg class="rig-svg" viewBox="0 0 460 320" role="img" aria-labelledby="gantry-title" focusable="false">
-    <title id="gantry-title">Gantry transfers three boxes into a stack, then the conveyor slides backward to repeat.</title>
-    <defs><clipPath id="gantry-railclip"><rect x="0" y="10" width="460" height="310"/></clipPath></defs>
-    <line class="rail" x1="20" y1="18" x2="440" y2="18"/>
-    <line class="ground" x1="10" y1="281" x2="450" y2="281"/>
-    <rect class="block block-a" x="95" y="190" width="30" height="30"/>
-    <rect class="block block-b" x="95" y="220" width="30" height="30"/>
-    <rect class="block block-c" x="95" y="250" width="30" height="30"/>
-    <g clip-path="url(#gantry-railclip)">
-      <g class="head"><g class="tool">
-        <rect class="mast" x="-4.5" y="-320" width="9" height="320"/>
-        <rect class="grip" x="-27" y="-5" width="54" height="9"/>
-        <rect class="grip finger-l" x="-27" y="3" width="8" height="26"/>
-        <rect class="grip finger-r" x="19" y="3" width="8" height="26"/>
-      </g><rect class="carriage" x="-22" y="8" width="44" height="20"/></g>
-    </g>
-  </svg>
+<div class="section-head"><span class="small">02 / PROJECTS</span></div>
+<div class="showcase" role="region" aria-roledescription="carousel" aria-label="Project carousel">
+<div class="stage"><div class="floor" aria-hidden="true"></div><div class="rotor"></div><div class="edge left" aria-hidden="true"></div><div class="edge right" aria-hidden="true"></div></div>
+<div class="deck-controls"><button class="arrow previous" aria-label="Previous project">←</button><div class="position"><span class="counter">01 / 04</span><div class="progress"><div></div></div></div><button class="arrow next" aria-label="Next project">→</button><button class="playback" aria-label="Pause automatic rotation">Ⅱ</button></div>
+<div class="gripper-media-controls" aria-label="Gripper preview videos" hidden>
+<span class="clip-label" aria-live="polite">Physical prototype / 1 of 2</span>
+<button class="clip-pause" aria-label="Pause gripper videos">Pause videos</button>
+<button class="clip-next" aria-label="Show next gripper video">Next video →</button>
+</div>
+<style>
+#anv-arsenal .gripper{position:relative}
+#anv-arsenal .gripper-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808;opacity:0;border-radius:inherit;pointer-events:none}
+#anv-arsenal .gripper-video.is-current{opacity:1}
+#anv-arsenal .gripper-media-controls{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin:18px auto 0;font-size:11px;color:#aaa}
+#anv-arsenal .gripper-media-controls button{border:1px solid #444;border-radius:24px;padding:10px 13px;min-height:44px;font-size:11px;color:#ddd}
+#anv-arsenal .gripper-media-controls button:hover{border-color:#aaa}
+#anv-arsenal .gripper-media-controls .clip-label{min-width:150px;text-align:center}
+@media(max-width:600px){#anv-arsenal .gripper-media-controls{gap:8px}#anv-arsenal .gripper-media-controls .clip-label{flex-basis:100%}}
+</style>
+
+<div class="gripper-media-controls ur3-media-controls" aria-label="ur3 preview videos" hidden>
+<span class="clip-label" aria-live="polite">Physical prototype / 1 of 2</span>
+<button class="clip-pause" aria-label="Pause gripper videos">Pause videos</button>
+<button class="clip-next" aria-label="Show next gripper video">Next video →</button>
 </div>
 
-</header>
+<div class="gripper-media-controls turtlebot-media-controls" aria-label="turtlebot preview videos" hidden>
+<span class="clip-label" aria-live="polite">Physical prototype / 1 of 2</span>
+<button class="clip-pause" aria-label="Pause gripper videos">Pause videos</button>
+<button class="clip-next" aria-label="Show next gripper video">Next video →</button>
+</div>
 
-<main id="main">
+<div class="gripper-media-controls k1-media-controls" aria-label="K1 Booster preview videos" hidden>
+<span class="clip-label" aria-live="polite">Physical prototype / 1 of 2</span>
+<button class="clip-pause" aria-label="Pause gripper videos">Pause videos</button>
+<button class="clip-next" aria-label="Show next gripper video">Next video →</button>
+</div>
 
-<section>
-  <h2><span>01 / Currently</span><span>Research &amp; teams</span></h2>
-  <div class="pair">
-    <article>
-      <h3>Derek Hoiem Computer Vision Lab <span class="tag">In progress</span></h3>
-      <ul class="current-points">
-        <li>Investigating vision-language-action and world action models, including π0.5 and DreamZero, as potential backbones for robot self-learning.</li>
-        <li>Working with data generated in simulation environments and ALOHA rollouts, using vision-language models to identify partially successful sub-trajectories and assign rewards, even within failed rollouts.</li>
-      </ul>
-      <div class="media-row">
-        <figure class="m" style="width:100%"><video controls loop muted playsinline preload="metadata" aria-label="ALOHA robot rollout research demonstration" src="media/vla-aloha-rollouts.mp4"></video></figure>
-      </div>
-    </article>
-    <article>
-      <h3>SigRobotics <span class="tag">In progress</span></h3>
-      <ul class="current-points">
-        <li>Designing a tendon-driven robotic hand with four fully articulated fingers, targeting 16 joint degrees of freedom for flexion, extension, and abduction.</li>
-        <li>Exploring compliant, 3D-printable mechanisms with motor and sensor integration for the K1 Booster humanoid.</li>
-        <li>Developing test setups to evaluate finger motion, grip performance, and compliance under varying payloads.</li>
-      </ul>
-      <div class="media-row">
-        <figure class="m" style="width:100%"><img src="media/hand-images-coming-soon.png" alt="Images to be added soon."></figure>
-      </div>
-    </article>
-  </div>
+<div class="project-info" aria-live="polite" aria-atomic="true"><div class="context"></div><h2></h2><p class="description"></p><div class="tags"></div></div>
+<div class="project-action"><button class="explore">Explore project ↗</button><span class="small play-label">AUTO ROTATING / 6 SECONDS</span></div>
+<div class="project-detail" hidden><p></p></div>
+</div>
+<div class="index" aria-label="Select a project"></div>
 </section>
+<section data-panel="experience" id="arsenal-experience"><div class="experience-heading"><div><span class="small">03</span><h2>Experience</h2></div></div><div class="experience-list">
 
-<section id="projects">
-  <h2><span>02 / Selected work</span><span>Design → Build → Test</span></h2>
+<article><div class="role-number">01 / ENTREPRENEURSHIP</div><div class="role-content"><h2>Landuyt Center<br>of Entrepreneurship</h2><h3>Lead Intern</h3><p>Leading 15 student employees across advising, analytics, social media, and program operations.</p><details><summary>Role details <span>+</span></summary><p>Leading the team organizing pitch workshops, startup office hours, and Demo Day for Cozad, UIUC’s largest startup competition.</p></details></div></article>
+<article><div class="role-number">02 / CAMPUS OPERATIONS</div><div class="role-content"><h2>IT Service Desk</h2><h3>Team Lead</h3><p>Technical support, new-hire training, ticket reviews, and staffing across three locations.</p><details><summary>Role details <span>+</span></summary><p>Resolved 750+ hardware, software, and classroom support tickets before promotion to IT Support Team Lead.</p><p>Interviewed and trained 15 new hires, conducted technical ticket reviews, and oversaw staffing for 50 consultants across three locations.</p></details></div></article>
+</div></section>
+<section data-panel="about" hidden><div class="section-head"><span class="small">ABOUT</span></div><div class="about"><h2>About</h2><p>I'm Anvesh, an Engineering Mechanics student at UIUC focused on robotics and mechanical design. I've lived in India, Uganda, and Illinois.</p><div class="community" role="img" aria-label="Friends from PGN"></div><a href="communities.html" target="_blank" rel="noopener">Communities & travel ↗</a></div></section>
+<footer><span>Anvesh Reddy</span><a href="mailto:anveshr2@illinois.edu">Contact ↗</a></footer>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
+#anv-arsenal{background:#000;color:#f5f5f5;font-family:'DM Sans',Arial,sans-serif;padding:0 5%;overflow:hidden;--radius:440px;--cw:340px;--ch:258px;--duration:6s;color-scheme:dark}#anv-arsenal *{box-sizing:border-box}#anv-arsenal button,#anv-arsenal a{-webkit-tap-highlight-color:transparent}#anv-arsenal button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}#anv-arsenal a{color:inherit;text-decoration:none}#anv-arsenal [hidden]{display:none!important}#anv-arsenal nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:27px 0;border-bottom:1px solid #252525}#anv-arsenal .mark{font:600 31px 'Space Grotesk',sans-serif;letter-spacing:-2px}#anv-arsenal .mark span{font:11px Arial;vertical-align:top;letter-spacing:0;margin-left:4px}#anv-arsenal .navigation{display:flex;gap:8px}#anv-arsenal .navigation button{padding:12px;color:#999;font-size:13px}#anv-arsenal .navigation button[aria-pressed=true]{color:#fff}#anv-arsenal .resume{font-size:12px;margin-right:50px}#anv-arsenal header{padding:43px 0 35px}#anv-arsenal .eyebrow,#anv-arsenal .small{font-size:10px;letter-spacing:1.5px;color:#999;line-height:1.6}#anv-arsenal .eyebrow{display:flex;justify-content:space-between;gap:20px}#anv-arsenal h1{font:500 clamp(56px,8.5vw,98px)/.99 'Space Grotesk',Arial,sans-serif;letter-spacing:-6px;margin:35px 0 25px}#anv-arsenal h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-5px}#anv-arsenal .intro{display:flex;justify-content:space-between;align-items:end;gap:20px}#anv-arsenal .intro p{font-size:14px;line-height:1.6;color:#aaa;margin:0}#anv-arsenal .section-head{border-top:1px solid #292929;display:flex;justify-content:space-between;gap:20px;padding:20px 0 12px}#anv-arsenal .filters{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 0}#anv-arsenal .filters button{border:1px solid #292929;border-radius:30px;padding:10px 17px;font-size:12px;color:#aaa;min-height:44px}#anv-arsenal .filters button[aria-pressed=true]{background:#eee;border-color:#eee;color:#000}#anv-arsenal .showcase{position:relative}#anv-arsenal .stage{height:365px;position:relative;perspective:1050px;perspective-origin:50% 44%;margin:0 -5.6%;overflow:hidden}#anv-arsenal .rotor{position:absolute;left:50%;top:45%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--radius))) rotateY(0deg);transition:transform 1.05s cubic-bezier(.22,.75,.2,1)}#anv-arsenal .project-card{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--ch) / -2);width:var(--cw);height:var(--ch);padding:0;border:1px solid #4c4c4c;border-radius:10px;background:#080808;transform-style:preserve-3d;transition:opacity .8s,border-color .8s;overflow:visible;text-align:left;backface-visibility:hidden}#anv-arsenal .project-card:after{content:'';position:absolute;inset:-7px;transform:translateZ(-8px);border:1px solid #242424;border-radius:13px;pointer-events:none}#anv-arsenal .project-card .art{height:100%;border-radius:9px;overflow:hidden;position:relative;background-color:#101010;background-position:center;background-size:cover;filter:none;opacity:.28;transition:opacity .9s}#anv-arsenal .project-card.selected{border-color:#888}#anv-arsenal .project-card.selected .art{opacity:1}#anv-arsenal .card-label{position:absolute;bottom:0;left:0;right:0;padding:38px 17px 14px;background:linear-gradient(transparent,#000e);border-radius:0 0 9px 9px;font-size:12px;letter-spacing:.2px;display:flex;justify-content:space-between}#anv-arsenal .card-label span:last-child{color:#aaa;font-size:10px}#anv-arsenal .gripper{background-image:var(--img-gripper);background-position:50% 52%!important}#anv-arsenal .research{background-image:var(--img-research)}#anv-arsenal .map{background-image:var(--img-map)}#anv-arsenal .arm{background-image:var(--img-arm)}#anv-arsenal .hand{display:flex;align-items:center;justify-content:center;font:500 47px/.95 'Space Grotesk',sans-serif;letter-spacing:-3px;background:radial-gradient(ellipse at center,#303030,#060606)}#anv-arsenal .hand strong{font-weight:500;transform:rotate(-6deg)}#anv-arsenal .device:before{content:'';position:absolute;width:110px;height:175px;border:2px solid #aaa;left:calc(50% - 55px);top:27px;border-radius:45px 45px 25px 25px;transform:rotate(-24deg);box-shadow:inset 8px -8px 0 #222,7px 7px 0 #111,8px 8px 0 #666}#anv-arsenal .device:after{content:'ENCLOSURE / DESIGN STUDY';position:absolute;top:18px;left:15px;font-size:9px;letter-spacing:1.2px;color:#aaa}#anv-arsenal .floor{position:absolute;width:80%;height:170px;border:1px solid #191919;border-radius:50%;left:10%;top:225px;transform:rotateX(72deg);box-shadow:0 0 0 25px #060606}#anv-arsenal .edge{position:absolute;top:0;bottom:0;width:11%;pointer-events:none}#anv-arsenal .edge.left{left:0;background:linear-gradient(90deg,#000,transparent)}#anv-arsenal .edge.right{right:0;background:linear-gradient(-90deg,#000,transparent)}#anv-arsenal .deck-controls{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:-15px;position:relative}#anv-arsenal .arrow{border:1px solid #444;border-radius:50%;width:48px;height:48px;font-size:21px}#anv-arsenal .arrow:hover{background:#eee;color:#000}#anv-arsenal .position{width:82px;text-align:center}#anv-arsenal .counter{font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:1.5px;color:#bbb}#anv-arsenal .progress{height:2px;background:#262626;margin-top:9px;overflow:hidden}#anv-arsenal .progress>div{height:100%;background:#ddd;width:0}#anv-arsenal .progress>div.running{animation:arsenal-progress var(--duration) linear forwards}#anv-arsenal .playback{width:44px;height:44px;font-size:15px;color:#aaa;position:absolute;left:calc(50% + 129px)}#anv-arsenal .project-info{text-align:center;max-width:600px;margin:30px auto 0;min-height:153px}#anv-arsenal .context{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#999}#anv-arsenal h2{font:500 clamp(26px,4vw,40px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-1.4px;margin:12px 0}#anv-arsenal .description{font-size:14px;line-height:1.6;color:#aaa;margin:0}#anv-arsenal .tags{display:flex;justify-content:center;gap:12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#aaa;margin-top:17px}#anv-arsenal .project-action{display:flex;align-items:center;justify-content:center;gap:28px;margin:12px 0 28px}#anv-arsenal .explore{border-bottom:1px solid #777;padding:12px 0;font-size:13px}#anv-arsenal .play-label{font-size:9px}#anv-arsenal .index{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #292929;margin:0 0 24px}#anv-arsenal .index button{display:flex;align-items:center;gap:10px;padding:17px 8px;border-bottom:1px solid #292929;text-align:left;color:#777;font-size:11px;min-height:50px}#anv-arsenal .index button[aria-pressed=true]{color:#fff}#anv-arsenal .index button span{font-size:9px;color:#666}#anv-arsenal .project-detail{max-width:610px;margin:0 auto 30px;padding:22px;border:1px solid #333;font-size:14px;line-height:1.8;color:#aaa}#anv-arsenal .project-detail p{margin:0 0 14px}#anv-arsenal .project-detail a{color:#fff}#anv-arsenal footer{border-top:1px solid #292929;display:flex;justify-content:space-between;gap:20px;padding:26px 0 34px;font-size:11px;color:#888}#anv-arsenal footer a{color:#ddd}#anv-arsenal .experience-list article{padding:28px 0;border-bottom:1px solid #292929}#anv-arsenal .experience-list h2{font-size:27px}#anv-arsenal h3{font-size:13px;font-weight:400;color:#ccc}#anv-arsenal .experience-list p,#anv-arsenal .about p{max-width:650px;font-size:14px;line-height:1.8;color:#aaa}#anv-arsenal .about{padding:25px 0 40px}#anv-arsenal .community{background:var(--img-community) center/cover;height:300px;filter:none;margin:25px 0}#anv-arsenal .about a{font-size:13px}@keyframes arsenal-progress{to{width:100%}}@media(max-width:600px){#anv-arsenal{padding:0 6%;--cw:240px;--ch:205px;--radius:290px}#anv-arsenal nav{flex-wrap:wrap;padding:20px 0;gap:6px}#anv-arsenal .navigation{gap:0}#anv-arsenal .navigation button{padding:12px 8px;font-size:12px}#anv-arsenal .resume{margin-right:0;font-size:10px}#anv-arsenal .mark{font-size:26px}#anv-arsenal header{padding-top:27px}#anv-arsenal h1{font-size:64px;letter-spacing:-4px;margin-top:28px}#anv-arsenal h1 em{letter-spacing:-4px}#anv-arsenal .eyebrow span,#anv-arsenal .intro>.small,#anv-arsenal .section-head>.small+span{display:none}#anv-arsenal .stage{height:300px;margin:0 -7%}#anv-arsenal .floor{top:185px}#anv-arsenal .hand{font-size:35px}#anv-arsenal .device:before{height:140px;top:20px}#anv-arsenal .project-info{min-height:175px;margin-top:26px}#anv-arsenal .project-action{gap:13px;flex-wrap:wrap}#anv-arsenal .index{grid-template-columns:repeat(2,1fr)}#anv-arsenal .index button{font-size:10px}#anv-arsenal .community{height:200px}}@media(prefers-reduced-motion:reduce){#anv-arsenal .rotor,#anv-arsenal .project-card,#anv-arsenal .art{transition:none}#anv-arsenal .progress>div.running{animation:none}}
 
-  
-  <article>
-    <p class="project-label">01 — MECHANICAL DESIGN</p><h3>Mechanical Gripper</h3><div class="metrics"><span><strong>47.5%</strong> mass reduction</span><span><strong>17.7 N</strong> grip force</span><span><strong>4.86×</strong> factor of safety</span></div>
-    <p>A 3D-printed, nine-part parallel-jaw gripper producing 17.7&nbsp;N of grip force from a 6V servo through a three-gear, 1.5:1 reduction. A six-point parametric FEA study on jaw thickness and geometry cut mass by 47.5% while holding a 4.86&times; factor of safety, backed by a regression model predicting stress and displacement under load.</p>
-    <p class="stack">Fusion 360 &middot; FEA &middot; 3D printing &middot; GD&amp;T &middot; ASME Y14.5</p>
-    <div class="media-row exploration-media">
-      <div class="project-gallery" data-autoplay="10000" data-control-label="gripper videos" role="region" aria-roledescription="carousel" aria-label="Mechanical gripper simulation and prototype videos">
-        <div class="gallery-stage">
-          <figure class="gallery-slide" data-label="Simulation" role="group" aria-roledescription="slide" aria-label="1 of 2: Gripper simulation">
-            <video controls muted playsinline preload="metadata" aria-label="Mechanical gripper assembly and motion in Fusion" src="media/gripper-assembly.mp4"></video>
-            <figcaption>Gripper assembly and motion in Fusion.</figcaption>
-          </figure>
-          <figure class="gallery-slide" data-label="Prototype" role="group" aria-roledescription="slide" aria-label="2 of 2: Physical gripper demonstration" hidden>
-            <video controls muted playsinline preload="metadata" aria-label="Physical gripper prototype opening and closing" src="media/gripper-prototype-demo.mp4"></video>
-            <figcaption>Physical gripper prototype in action.</figcaption>
-          </figure>
-        </div>
-        <div class="gallery-controls" hidden>
-          <button type="button" class="gallery-prev" aria-label="Previous gripper video">←</button>
-          <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 2 · Simulation</span>
-          <button type="button" class="gallery-play" aria-label="Pause gripper videos">Ⅱ</button>
-          <button type="button" class="gallery-next" aria-label="Next gripper video">→</button>
-        </div>
-      </div>
-      <div class="project-gallery" data-autoplay="5000" data-control-label="gripper images" role="region" aria-roledescription="carousel" aria-label="Mechanical gripper prototype and FEA results">
-        <div class="gallery-stage">
-          <figure class="gallery-slide" data-label="Stress" role="group" aria-roledescription="slide" aria-label="1 of 3: Von Mises stress">
-            <a href="media/gripper-stress-result.png" target="_blank" rel="noopener" aria-label="Enlarge gripper stress plot (opens in a new tab)"><img loading="lazy" src="media/gripper-stress-result.png" alt="Fusion von Mises stress plot of the gripper jaw, showing a maximum of 5.877 MPa."></a>
-            <figcaption>Von Mises stress · max 5.877 MPa. Click to enlarge ↗</figcaption>
-          </figure>
-          <figure class="gallery-slide" data-label="Displacement" role="group" aria-roledescription="slide" aria-label="2 of 3: Total displacement" hidden>
-            <a href="media/gripper-displacement-result.png" target="_blank" rel="noopener" aria-label="Enlarge gripper displacement plot (opens in a new tab)"><img loading="lazy" src="media/gripper-displacement-result.png" alt="Fusion total displacement plot of the gripper jaw, showing a maximum of 0.352 mm."></a>
-            <figcaption>Total displacement · max 0.352 mm. Click to enlarge ↗</figcaption>
-          </figure>
-          <figure class="gallery-slide" data-label="Prototype" role="group" aria-roledescription="slide" aria-label="3 of 3: Assembled gripper prototype" hidden>
-            <a href="media/gripper-prototype.jpg" target="_blank" rel="noopener" aria-label="Enlarge assembled gripper prototype photo (opens in a new tab)"><img loading="lazy" src="media/gripper-prototype.jpg" alt="Assembled pink gripper with meshing gears, linkages, and a servo motor."></a>
-            <figcaption>Assembled gripper prototype. Click to enlarge ↗</figcaption>
-          </figure>
-        </div>
-        <div class="gallery-controls" hidden>
-          <button type="button" class="gallery-prev" aria-label="Previous gripper result">←</button>
-          <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 3 · Stress</span>
-          <button type="button" class="gallery-play" aria-label="Pause gripper slideshow">Ⅱ</button>
-          <button type="button" class="gallery-next" aria-label="Next gripper result">→</button>
-        </div>
-      </div>
-    </div>
-  </article>
+#anv-arsenal{--cw:310px;--ch:414px;--radius:390px}#anv-arsenal .stage{height:535px;perspective-origin:50% 46%}#anv-arsenal .rotor{top:46%}#anv-arsenal .floor{top:402px}#anv-arsenal .project-card .art{background-size:contain;background-repeat:no-repeat;background-color:#090909}#anv-arsenal .card-label{padding-top:45px}#anv-arsenal .hand,#anv-arsenal .walking{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#292929,#050505);font:500 47px/.98 'Space Grotesk',sans-serif;letter-spacing:-3px}#anv-arsenal .walking strong{font-weight:500;transform:rotate(-6deg)}#anv-arsenal .art strong small{display:block;font:400 9px/1.8 'DM Sans',sans-serif;letter-spacing:2px;margin-top:25px;color:#bbb}#anv-arsenal .index{grid-template-columns:repeat(5,1fr);margin-bottom:70px}#anv-arsenal .index button{align-items:flex-start;flex-direction:column;gap:6px;padding:17px 9px;font-size:11px}#anv-arsenal .experience-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;padding:35px 0 30px;border-top:1px solid #333}#anv-arsenal .experience-heading h2{font-size:clamp(36px,5vw,56px);letter-spacing:-2px;margin:18px 0 0}#anv-arsenal .experience-heading>p{font-size:12px;line-height:1.7;color:#999;margin:0}#anv-arsenal .experience-list article{display:grid;grid-template-columns:1fr 2fr;gap:35px;padding:38px 0;border-top:1px solid #272727;border-bottom:0}#anv-arsenal .role-number{font-size:10px;letter-spacing:1.3px;color:#999;padding-top:7px}#anv-arsenal .experience-list h2{font-size:clamp(25px,3.5vw,35px);margin:0 0 12px;letter-spacing:-1px}#anv-arsenal .experience-list h3{font-size:12px;color:#bbb;margin:0 0 20px}#anv-arsenal .experience-list p{font-size:14px;max-width:470px;margin:0 0 18px}#anv-arsenal details{margin-top:24px}#anv-arsenal summary{font-size:12px;color:#ccc;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:30px;cursor:pointer;list-style:none;border-top:1px solid #272727}#anv-arsenal summary::-webkit-details-marker{display:none}#anv-arsenal details[open] summary{margin-bottom:15px}#anv-arsenal details[open] summary span{transform:rotate(45deg)}#anv-arsenal .experience-list{margin-bottom:55px}#anv-arsenal [data-panel]{scroll-margin-top:20px}
+@media(max-width:600px){#anv-arsenal{--cw:235px;--ch:314px;--radius:270px}#anv-arsenal .stage{height:425px}#anv-arsenal .floor{top:310px}#anv-arsenal .index{grid-template-columns:repeat(2,1fr);margin-bottom:45px}#anv-arsenal .index button{flex-direction:row;gap:12px}#anv-arsenal .experience-heading{align-items:start;flex-direction:column;gap:18px}#anv-arsenal .experience-heading>p br{display:none}#anv-arsenal .experience-heading>p{max-width:230px}#anv-arsenal .experience-list article{grid-template-columns:1fr;gap:20px;padding:30px 0}#anv-arsenal .hand,#anv-arsenal .walking{font-size:36px}}
 
-  
-  <article class="exploration-project">
-  
-    <p class="project-label">02 — ROBOTICS &amp; AUTONOMY</p><h3>Autonomous Robot Exploration</h3><div class="metrics"><span><strong>10/10</strong> completed trials</span><span><strong>2.9 min</strong> average run</span></div>
-    <p>An autonomous exploration pipeline for a TurtleBot3 in ROS&nbsp;2/Gazebo, pairing slam_toolbox for real-time SLAM with Nav2 and a custom BFS-based frontier detector. 100% completion across 10 randomized-start trials, averaging 2.9 minutes per run with progress-based frontier blacklisting to prevent navigation loops.</p>
-    <p class="stack">ROS 2 &middot; slam_toolbox &middot; Nav2 &middot; C++ / Python &middot; Gazebo</p>
-    <p class="project-source"><a href="https://github.com/anvi-red/autonomous-turtlebot">View project on GitHub ↗</a></p>
-  <div class="media-row exploration-media">
-  <figure class="m exploration-video" style="width:20rem">
-    <video controls muted playsinline preload="metadata" poster="media/turtlebot-map.png" aria-label="TurtleBot autonomous exploration demonstration" src="media/turtlebot-exploration.mp4"></video>
-    <figcaption>Autonomous exploration in simulation.</figcaption>
-  </figure>
-  <div class="project-gallery" role="region" aria-roledescription="carousel" aria-label="Autonomous robot exploration images">
-    <div class="gallery-stage">
-      <figure class="gallery-slide" role="group" aria-roledescription="slide" data-label="System diagram" aria-label="1 of 2: System architecture">
-        <a href="media/turtlebot-system.png" target="_blank" rel="noopener" aria-label="Enlarge system architecture diagram (opens in a new tab)"><img loading="lazy" src="media/turtlebot-system.png" alt="System diagram connecting Gazebo lidar and odometry, slam_toolbox mapping, the custom frontier exploration node, Nav2 navigation, and ros_gz_bridge velocity commands."></a>
-        <figcaption>From lidar scans to frontier goals and motion. Click to enlarge ↗</figcaption>
-      </figure>
-      <figure class="gallery-slide" role="group" aria-roledescription="slide" data-label="Finished map" aria-label="2 of 2: Finished map" hidden>
-        <a href="media/turtlebot-map.png" target="_blank" rel="noopener" aria-label="Enlarge finished RViz map (opens in a new tab)"><img loading="lazy" src="media/turtlebot-map.png" alt="RViz map of the simulated arena, with nine cylindrical obstacles and navigation cost layers."></a>
-        <figcaption>The mapped environment in RViz. Click to enlarge ↗</figcaption>
-      </figure>
-    </div>
-    <div class="gallery-controls" hidden>
-      <button type="button" class="gallery-prev" aria-label="Previous project image">←</button>
-      <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 2 · System diagram</span>
-      <button type="button" class="gallery-next" aria-label="Next project image">→</button>
-    </div>
-  </div>
-  </div>
-</article>
+</style>
+<style>
+#anv-arsenal .gripper-media-controls,#anv-arsenal .context,#anv-arsenal .play-label{display:none!important}
+#anv-arsenal .project-info{min-height:0;margin-top:28px}
+#anv-arsenal .project-info h2{margin-top:0}
+#anv-arsenal .tags{font-size:11px;line-height:1.8;letter-spacing:.5px;text-transform:none;color:#aaa;margin-top:16px;display:block}
+#anv-arsenal .project-action{justify-content:center;gap:0;margin-top:17px}
+#anv-arsenal .explore{display:block;margin:0 auto}
+@media(max-width:600px){#anv-arsenal .tags{max-width:280px;margin-left:auto;margin-right:auto}}
+</style>
 
-  <article>
-    <p class="project-label">03 — PERCEPTION &amp; CONTROL</p><h3>UR3 Robotic Arm Drawing Pipeline</h3><div class="metrics"><span><strong>6 DOF</strong> inverse kinematics</span><span><strong>17%</strong> less travel</span></div>
-    <p>A closed-form 6-DOF inverse-kinematics solver for a UR3, converting target end-effector poses into joint commands on physical hardware. A ROS/Python perception-to-actuation pipeline &mdash; blue-channel segmentation, Canny edge detection, contour extraction &mdash; autonomously draws test images, with nearest-neighbor contour sequencing cutting unnecessary travel by 17%.</p>
-    <p class="stack">UR3 &middot; OpenCV &middot; Python &middot; forward / inverse kinematics</p>
-    <div class="media-row">
-      <figure class="m" style="width:20rem"><video controls loop muted playsinline preload="metadata" src="media/robotdrawing1-ezgif.com-video-subtitles.mp4"></video></figure>
-      <figure class="m" style="width:20rem"><img src="media/ezgif.com-gif-maker.gif" alt="Robot arm drawing result"></figure>
-    </div>
-  </article>
-</section>
+<style>
+#anv-arsenal .current-media{width:100%;height:220px;display:block;object-fit:contain;border:1px solid #333;border-radius:8px;background:#0a0a0a;margin:0 0 24px}
+#anv-arsenal .current-grid article{padding-top:0;border-top:0}
+#anv-arsenal .current-grid h3{min-height:65px}
+#anv-arsenal .current-heading{margin-bottom:30px}
+@media(max-width:600px){#anv-arsenal .current-media{height:200px}#anv-arsenal .current-grid h3{min-height:0}}
+</style>
 
-<section id="background">
-  <h2><span>03 / Background</span><span>Education</span></h2>
-  <dl class="facts">
-    <dt>University</dt><dd>University of Illinois Urbana&ndash;Champaign</dd>
-    <dt>Degree</dt><dd>B.S. Engineering Mechanics, robotics concentration &middot; CS &amp; Math minors</dd>
-    <dt>Graduating</dt><dd>May 2028</dd>
-  </dl>
-</section>
+<style>
+#anv-arsenal .rotor{transform:none!important;transition:none}
+#anv-arsenal .project-card{transition:transform 850ms cubic-bezier(.22,.75,.2,1),opacity 700ms,border-color 700ms;backface-visibility:visible}
+#anv-arsenal .project-card:not(.selected){border-color:#555}
+#anv-arsenal .project-card:not(.selected) .art{opacity:.68}
+#anv-arsenal .project-card:not(.selected) .art .gripper-video{opacity:0}
+#anv-arsenal .project-card:not(.selected) .art .gripper-video:first-of-type{opacity:1}
+#anv-arsenal .project-card:not(.selected) .card-label{color:#ddd}
+#anv-arsenal .edge{width:5%}
+@media(prefers-reduced-motion:reduce){#anv-arsenal .project-card{transition:none}}
+</style>
 
-<section class="contact"><p class="eyebrow">LET’S CONNECT</p><h2>Have something in mind?</h2><a href="mailto:anveshr2@illinois.edu">anveshr2@illinois.edu <span aria-hidden="true">↗</span></a></section></main>
-<footer><span>Anvesh Reddy</span><span>Mechanics. Robotics. What’s next.</span><a href="#">Back to top ↑</a></footer>
+<script>
+(()=>{
+const root=document.getElementById('anv-arsenal'),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
+const projects=[
+{id:'gripper',title:'Mechanical Gripper',art:'gripper',context:'Independent project / Mechanisms',tags:['hardware'],copy:'Servo-driven parallel-jaw gripper with geared actuation and 3D-printed components.',detail:'A servo-driven parallel-jaw gripper developed through parametric analysis, geared actuation, engineering drawings, and physical assembly.'},
+{id:'exploration',title:'TurtleBot Exploration',art:'map',context:'Independent project / Autonomy',tags:['software'],copy:'Autonomous exploration using ROS 2, SLAM, Nav2, and frontier detection.',detail:'A ROS 2 and Gazebo exploration pipeline combining slam_toolbox, Nav2, frontier detection, and navigation recovery, tested with randomized starting positions.',href:'https://github.com/anvi-red/autonomous-turtlebot'},
+{id:'walking',title:'K1 Booster Walking',art:'walking',context:'Humanoid robotics / Locomotion',tags:['robotics'],copy:'Humanoid locomotion on the K1 Booster.',detail:'K1 Booster humanoid walking, with physical robot and simulation footage.'},
+{id:'drawing',title:'UR3 Drawing Pipeline',art:'arm',context:'Engineering project / Robotics',tags:['hardware','software'],copy:'Image processing and inverse kinematics for drawing with a UR3 robot arm.',detail:'A perception-to-action pipeline combining image processing, coordinate transformation, inverse kinematics, and contour sequencing for drawing with a UR3 robot arm.'},
+];
+let filter='all',view='work',items=projects,step=0,selected=0,timer=null,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focused=false;
+let onScreen=true;const design={seconds:6};
+const mod=(x,n)=>(x%n+n)%n;
+function save(){}
+function stop(){clearTimeout(timer);timer=null;q('.progress>div').classList.remove('running');}
+function schedule(){stop();const running=onScreen&&!paused&&!hover&&!focused&&!document.hidden&&view==='work'&&items.length>1;q('.playback').textContent=paused?'▶':'Ⅱ';q('.playback').setAttribute('aria-label',paused?'Play automatic rotation':'Pause automatic rotation');root.style.setProperty('--duration',(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)+'s');q('.play-label').textContent=paused?'AUTO ROTATION PAUSED':hover||focused?'PAUSED WHILE EXPLORING':'AUTO ROTATING / '+(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)+' SECONDS';if(running){const bar=q('.progress>div');void bar.offsetWidth;bar.classList.add('running');timer=setTimeout(()=>go(1,false),(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)*1000);}}
+function render(){const angle=360/items.length;q('.rotor').style.transform='translateZ(calc(-1 * var(--radius))) rotateY('+(-step*angle)+'deg)';qa('.project-card').forEach((card,i)=>{const distance=Math.min(mod(i-selected,items.length),mod(selected-i,items.length));let offset=mod(i-selected,items.length);if(offset>items.length/2)offset-=items.length;const spread=matchMedia('(max-width:600px)').matches?185:305;card.style.transform='translateX('+(offset*spread)+'px) translateZ('+(distance===0?0:-155)+'px) rotateY('+(offset===0?0:offset>0?-32:32)+'deg) scale('+(distance===0?1:.87)+')';card.style.zIndex=String(10-distance); card.style.opacity=distance>1?'0':distance===0?'1':'.9';card.style.pointerEvents=distance>1?'none':'auto';card.disabled=distance>1;card.classList.toggle('selected',i===selected);card.setAttribute('aria-pressed',String(i===selected));});const p=items[selected];q('.context').textContent=p.context;q('.project-info h2').textContent=p.title;q('.description').textContent=p.copy;q('.tags').textContent=({"gripper":["Fusion 360","FEA","GD&T","3D printing"],"exploration":["ROS 2","RViz","Gazebo","Nav2","SLAM Toolbox"],"walking":["K1 Booster","Humanoid locomotion"],"hand":["Tendon actuation","Mechanism design","3D printing"],"drawing":["ROS","Python","OpenCV","Inverse kinematics"]})[p.id].join(' · ');q('.counter').textContent=String(selected+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');qa('.index button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));q('.project-detail').hidden=true;q('.explore').textContent='Explore project ↗';q('.previous').disabled=q('.next').disabled=items.length===1;schedule();}
+function go(delta,user=true){step+=delta;selected=mod(step,items.length);render();if(user)save();}
+function pick(i){let d=mod(i-selected,items.length);if(d>items.length/2)d-=items.length;go(d);}
+function build(){stop();q('.rotor').replaceChildren();q('.index').replaceChildren();items.forEach((p,i)=>{const card=document.createElement('button');card.className='project-card';card.setAttribute('aria-label','Select '+p.title);card.style.transform='rotateY('+(i*360/items.length)+'deg) translateZ(var(--radius))';const art=document.createElement('div');art.className='art '+p.art;if(p.art==='hand')art.innerHTML='<strong>HUMANOID<br>HAND<small>CURRENTLY BUILDING</small></strong>';card.append(art);const label=document.createElement('div');label.className='card-label';const title=document.createElement('span');title.textContent=p.title;const number=document.createElement('span');number.textContent=String(i+1).padStart(2,'0');label.append(title,number);card.append(label);card.addEventListener('click',()=>pick(i));q('.rotor').append(card);const index=document.createElement('button');const num=document.createElement('span');num.textContent=String(i+1).padStart(2,'0');index.append(num,document.createTextNode(p.title));index.addEventListener('click',()=>pick(i));q('.index').append(index);});render();}
+function setView(next,scroll=false){view=next;qa('[data-panel]').forEach(p=>p.hidden=view==='about'?p.dataset.panel!=='about':p.dataset.panel==='about');qa('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));schedule();if(scroll){const destination=next==='experience'?q('[data-panel=experience]'):next==='work'?q('[data-panel=work]'):q('[data-panel=about]');destination.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}}
+qa('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;items=projects.filter(p=>filter==='all'||p.tags.includes(filter));selected=0;step=0;qa('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));build();save();}));
+qa('[data-view]').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.view,true);save();}));q('.previous').addEventListener('click',()=>go(-1));q('.next').addEventListener('click',()=>go(1));q('.playback').addEventListener('click',()=>{paused=!paused;root.dispatchEvent(new CustomEvent('portfolio-playback',{detail:{paused}}));schedule();save();});
+q('.explore').addEventListener('click',()=>{const box=q('.project-detail'),p=items[selected];box.hidden=!box.hidden;q('.explore').textContent=box.hidden?'Explore project ↗':'Close project details ↑';q('.project-detail p').textContent=p.detail;if(!box.hidden){paused=true;root.dispatchEvent(new CustomEvent('portfolio-playback',{detail:{paused:true}}));schedule();box.querySelectorAll('video').forEach(v=>v.remove());root.querySelectorAll('.project-card.selected video').forEach(original=>{const video=original.cloneNode(true);video.className='detail-video';video.controls=true;video.muted=true;video.removeAttribute('autoplay');box.append(video);});}});
+q('.showcase').addEventListener('pointerenter',()=>{hover=true;schedule();});q('.showcase').addEventListener('pointerleave',()=>{hover=false;schedule();});root.addEventListener('focusin',()=>{focused=true;schedule();});root.addEventListener('focusout',()=>{setTimeout(()=>{focused=root.contains(document.activeElement);schedule();},0);});root.addEventListener('keydown',e=>{if(view!=='work'||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();go(e.key==='ArrowLeft'?-1:1);});document.addEventListener('visibilitychange',schedule);
+let touchX=null;q('.stage').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});q('.stage').addEventListener('touchend',e=>{if(touchX!==null){const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>45)go(d<0?1:-1);touchX=null;}},{passive:true});
+function restore(s){if(!s)return;const m=s.modelContent||{},p=s.privateContent||{};filter='all';items=projects.filter(x=>filter==='all'||x.tags.includes(filter));selected=Math.max(0,items.findIndex(x=>x.id===p.projectId));step=selected;if(typeof p.paused==='boolean')paused=p.paused;qa('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));build();setView(['work','experience','about'].includes(m.view)?m.view:'work');}
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;schedule();},{threshold:.15}).observe(q('.stage'));window.addEventListener('resize',()=>render());build();if(globalThis.Tweak){const tweak=new Tweak({container:q('.showcase'),onChange:()=>{root.style.setProperty('--duration',design.seconds+'s');schedule();}});tweak.addSlider(design,'seconds',{label:'Autoplay interval',min:4,max:12,unit:'seconds'});}
+})();
+
+(()=>{
+const root=document.getElementById('anv-arsenal'),controls=root.querySelector('.gripper-media-controls');
+let art=root.querySelector('.art.gripper');
+const sources=["media/gripper-prototype-demo.mp4","media/gripper-assembly.mp4"];
+const labels=['Physical prototype / 1 of 2','CAD simulation / 2 of 2'];
+let videos=[],index=0,timer=null,active=false,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+sources.forEach((src,i)=>{const video=document.createElement('video');video.className='gripper-video';video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-label',i===0?'Physical gripper opening and closing':'CAD gripper motion simulation');video.addEventListener('loadeddata',()=>{if(!active){video.pause();video.currentTime=0;}});video.src=src;video.addEventListener('error',()=>{controls.querySelector('.clip-label').textContent='Video could not load in this preview';});art.append(video);videos.push(video);});
+function clear(){clearTimeout(timer);timer=null;}
+function schedule(){clear();if(active&&!paused&&!document.hidden)timer=setTimeout(()=>show((index+1)%2),5000);}
+function show(next){
+ index=next;
+ videos.forEach((v,i)=>{v.pause();v.classList.toggle('is-current',i===index);if(i===index){v.currentTime=0;if(active&&!paused&&!document.hidden)v.play().catch(()=>{paused=true;update();});}});
+ update();schedule();
+}
+function update(){controls.querySelector('.clip-label').textContent=labels[index];controls.querySelector('.clip-pause').textContent=paused?'Play videos':'Pause videos';controls.querySelector('.clip-pause').setAttribute('aria-label',paused?'Play gripper videos':'Pause gripper videos');}
+function sync(){const current=root.querySelector('.art.gripper');if(!current)return;if(current!==art){art=current;videos.forEach(v=>art.append(v));active=false;}const next=art.closest('.project-card').classList.contains('selected')&&!root.querySelector('[data-panel=work]').hidden;controls.hidden=!next;if(next===active){if(!next)videos.forEach(v=>v.pause());return;}active=next;if(active){show(0);}else{clear();videos.forEach(v=>v.pause());}}
+controls.querySelector('.clip-next').addEventListener('click',()=>show((index+1)%2));
+controls.querySelector('.clip-pause').addEventListener('click',()=>{paused=!paused;if(paused){clear();videos.forEach(v=>v.pause());}else if(active){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});
+new MutationObserver(sync).observe(root.querySelector('.rotor'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(root.querySelector('[data-panel=work]'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{clear();videos.forEach(v=>v.pause());if(!document.hidden&&active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}});
+root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();videos.forEach(v=>v.pause());if(active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});update();sync();
+})();
+
+
+(()=>{
+const root=document.getElementById('anv-arsenal'),controls=root.querySelector(' .ur3-media-controls');
+let art=root.querySelector('.art.arm');
+const sources=["media/robotdrawing1-ezgif.com-video-subtitles.mp4","media/ur3-drawing-comparison.mp4"];
+const labels=["Drawing pipeline / 1 of 2","Drawing ↔ original color image / 2 of 2"];
+let videos=[],index=0,timer=null,active=false,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+sources.forEach((src,i)=>{const video=document.createElement('video');video.className='gripper-video';video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-label',labels[i]);video.addEventListener('loadeddata',()=>{if(!active){video.pause();video.currentTime=0;}});video.src=src;video.addEventListener('error',()=>{controls.querySelector('.clip-label').textContent='Video could not load in this preview';});art.append(video);videos.push(video);});
+function clear(){clearTimeout(timer);timer=null;}
+function schedule(){clear();if(active&&!paused&&!document.hidden)timer=setTimeout(()=>show((index+1)%sources.length),5000);}
+function show(next){
+ index=next;
+ videos.forEach((v,i)=>{v.pause();v.classList.toggle('is-current',i===index);if(i===index){v.currentTime=0;if(active&&!paused&&!document.hidden)v.play().catch(()=>{paused=true;update();});}});
+ update();schedule();
+}
+function update(){controls.querySelector('.clip-label').textContent=labels[index];controls.querySelector('.clip-pause').textContent=paused?'Play videos':'Pause videos';controls.querySelector('.clip-pause').setAttribute('aria-label',paused?'Play ur3 videos':'Pause ur3 videos');}
+function sync(){const current=root.querySelector('.art.arm');if(!current)return;if(current!==art){art=current;videos.forEach(v=>art.append(v));active=false;}const next=art.closest('.project-card').classList.contains('selected')&&!root.querySelector('[data-panel=work]').hidden;controls.hidden=!next;if(next===active){if(!next)videos.forEach(v=>v.pause());return;}active=next;if(active){show(0);}else{clear();videos.forEach(v=>v.pause());}}
+controls.querySelector('.clip-next').addEventListener('click',()=>show((index+1)%sources.length));
+controls.querySelector('.clip-pause').addEventListener('click',()=>{paused=!paused;if(paused){clear();videos.forEach(v=>v.pause());}else if(active){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});
+new MutationObserver(sync).observe(root.querySelector('.rotor'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(root.querySelector('[data-panel=work]'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{clear();videos.forEach(v=>v.pause());if(!document.hidden&&active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}});
+root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();videos.forEach(v=>v.pause());if(active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});update();sync();
+})();
+
+
+(()=>{
+const root=document.getElementById('anv-arsenal'),controls=root.querySelector(' .turtlebot-media-controls');
+let art=root.querySelector('.art.map');
+const sources=["media/turtlebot-exploration.mp4"];
+const labels=["TurtleBot exploration"];
+let videos=[],index=0,timer=null,active=false,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+sources.forEach((src,i)=>{const video=document.createElement('video');video.className='gripper-video';video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-label',labels[i]);video.addEventListener('loadeddata',()=>{if(!active){video.pause();video.currentTime=0;}});video.src=src;video.addEventListener('error',()=>{controls.querySelector('.clip-label').textContent='Video could not load in this preview';});art.append(video);videos.push(video);});
+function clear(){clearTimeout(timer);timer=null;}
+function schedule(){clear();if(active&&!paused&&!document.hidden)timer=setTimeout(()=>show((index+1)%sources.length),5000);}
+function show(next){
+ index=next;
+ videos.forEach((v,i)=>{v.pause();v.classList.toggle('is-current',i===index);if(i===index){v.currentTime=0;if(active&&!paused&&!document.hidden)v.play().catch(()=>{paused=true;update();});}});
+ update();schedule();
+}
+function update(){controls.querySelector('.clip-label').textContent=labels[index];controls.querySelector('.clip-pause').textContent=paused?'Play videos':'Pause videos';controls.querySelector('.clip-pause').setAttribute('aria-label',paused?'Play turtlebot videos':'Pause turtlebot videos');}
+function sync(){const current=root.querySelector('.art.map');if(!current)return;if(current!==art){art=current;videos.forEach(v=>art.append(v));active=false;}const next=art.closest('.project-card').classList.contains('selected')&&!root.querySelector('[data-panel=work]').hidden;controls.hidden=!next;if(next===active){if(!next)videos.forEach(v=>v.pause());return;}active=next;if(active){show(0);}else{clear();videos.forEach(v=>v.pause());}}
+controls.querySelector('.clip-next').addEventListener('click',()=>show((index+1)%sources.length));
+controls.querySelector('.clip-pause').addEventListener('click',()=>{paused=!paused;if(paused){clear();videos.forEach(v=>v.pause());}else if(active){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});
+new MutationObserver(sync).observe(root.querySelector('.rotor'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(root.querySelector('[data-panel=work]'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{clear();videos.forEach(v=>v.pause());if(!document.hidden&&active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}});
+controls.querySelector('.clip-next').hidden=true;root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();videos.forEach(v=>v.pause());if(active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});update();sync();
+})();
+
+
+(()=>{
+const root=document.getElementById('anv-arsenal'),controls=root.querySelector('.k1-media-controls');
+let art=root.querySelector('.art.walking');
+const sources=["media/k1-booster-walking.mp4","media/k1-booster-simulation.mp4"];
+const labels=['K1 Booster walking / 1 of 2','Walking simulation / 2 of 2'];
+let videos=[],index=0,timer=null,active=false,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+sources.forEach((src,i)=>{const video=document.createElement('video');video.className='gripper-video';video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-label',labels[i]);video.addEventListener('loadeddata',()=>{if(!active){video.pause();video.currentTime=0;}});video.src=src;video.addEventListener('error',()=>{controls.querySelector('.clip-label').textContent='Video could not load in this preview';});art.append(video);videos.push(video);});
+function clear(){clearTimeout(timer);timer=null;}
+function schedule(){clear();if(active&&!paused&&!document.hidden)timer=setTimeout(()=>show((index+1)%2),5000);}
+function show(next){
+ index=next;
+ videos.forEach((v,i)=>{v.pause();v.classList.toggle('is-current',i===index);if(i===index){v.currentTime=0;if(active&&!paused&&!document.hidden)v.play().catch(()=>{paused=true;update();});}});
+ update();schedule();
+}
+function update(){controls.querySelector('.clip-label').textContent=labels[index];controls.querySelector('.clip-pause').textContent=paused?'Play videos':'Pause videos';controls.querySelector('.clip-pause').setAttribute('aria-label',paused?'Play gripper videos':'Pause gripper videos');}
+function sync(){const current=root.querySelector('.art.walking');if(!current)return;if(current!==art){art=current;videos.forEach(v=>art.append(v));active=false;}const next=art.closest('.project-card').classList.contains('selected')&&!root.querySelector('[data-panel=work]').hidden;controls.hidden=!next;if(next===active){if(!next)videos.forEach(v=>v.pause());return;}active=next;if(active){show(0);}else{clear();videos.forEach(v=>v.pause());}}
+controls.querySelector('.clip-next').addEventListener('click',()=>show((index+1)%2));
+controls.querySelector('.clip-pause').addEventListener('click',()=>{paused=!paused;if(paused){clear();videos.forEach(v=>v.pause());}else if(active){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});
+new MutationObserver(sync).observe(root.querySelector('.rotor'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(root.querySelector('[data-panel=work]'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{clear();videos.forEach(v=>v.pause());if(!document.hidden&&active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}});
+root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();videos.forEach(v=>v.pause());if(active&&!paused){videos[index].play().catch(()=>{paused=true;update();});schedule();}update();});update();sync();
+})();
+
+</script>
 </div>
 
 <script>
-
-// Reveal each block once, leaving above-the-fold content visible.
-(function () {
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (location.hash === '#edit' || motion.matches || !('IntersectionObserver' in window)) return;
-  var blocks = document.querySelectorAll('main > section > h2, .pair > article, #projects > article, #background > dl, main > .contact');
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('is-pending');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -36px 0px' });
-  blocks.forEach(function (block) {
-    if (block.getBoundingClientRect().top < window.innerHeight - 36) return;
-    block.classList.add('scroll-reveal', 'is-pending');
-    observer.observe(block);
-  });
-  function revealAll() {
-    observer.disconnect();
-    blocks.forEach(function (block) { block.classList.remove('is-pending'); });
-  }
-  motion.addEventListener('change', function (event) { if (event.matches) revealAll(); });
-  window.addEventListener('beforeprint', revealAll);
-})();
-// Galleries remain manual unless autoplay is explicitly enabled.
-document.querySelectorAll('.project-gallery').forEach(function (gallery) {
-  var slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
-  var labels = slides.map(function (slide, i) { return slide.getAttribute('data-label') || ['Finished map', 'System diagram'][i]; });
-  var current = 0;
-  var autoplay = Number(gallery.getAttribute('data-autoplay')) || 0;
-  var play = gallery.querySelector('.gallery-play');
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var stopped = motion.matches || location.hash === '#edit';
-  var visible = !('IntersectionObserver' in window);
-  var timer = null;
-  function syncVideo() {
-    gallery.querySelectorAll('video').forEach(function (video) {
-      if (!visible || document.hidden || location.hash === '#edit') video.pause();
-    });
-    if (!stopped && visible && !document.hidden && location.hash !== '#edit') {
-      slides[current].querySelectorAll('video').forEach(function (video) {
-        var playback = video.play();
-        if (playback && playback.catch) playback.catch(function () {});
-      });
-    }
-  }
-  function syncTimer() {
-    if (timer !== null) clearInterval(timer);
-    timer = null;
-    if (!autoplay) return;
-    if (play) { play.textContent = stopped ? '▶' : 'Ⅱ'; play.setAttribute('aria-label', (stopped ? 'Play ' : 'Pause ') + (gallery.getAttribute('data-control-label') || 'gripper slideshow')); }
-    gallery.querySelector('.gallery-count').setAttribute('aria-live', stopped ? 'polite' : 'off');
-    if (!stopped && visible && !document.hidden && location.hash !== '#edit') timer = setInterval(function () { show(current + 1); }, autoplay);
-    syncVideo();
-  }
-  function stop() { stopped = true; syncTimer(); }
-  function manual(index) { if (autoplay) stop(); show(index); }
-  function show(index) {
-    slides[current].querySelectorAll('video').forEach(function (video) { video.pause(); });
-    current = (index + slides.length) % slides.length;
-    slides.forEach(function (slide, i) { slide.hidden = i !== current; });
-    slides[current].querySelectorAll('video').forEach(function (video) { video.currentTime = 0; });
-    gallery.querySelector('.gallery-count').textContent = (current + 1) + ' / ' + slides.length + ' · ' + labels[current];
-    if (autoplay) syncVideo();
-  }
-  gallery.querySelector('.gallery-prev').addEventListener('click', function () { manual(current - 1); });
-  gallery.querySelector('.gallery-next').addEventListener('click', function () { manual(current + 1); });
-  gallery.addEventListener('keydown', function (event) {
-    if (event.target.tagName === 'VIDEO' || event.target.isContentEditable) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault(); manual(current + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
-  });
-  show(0);
-  gallery.querySelector('.gallery-controls').hidden = false;
-  if (autoplay) {
-    if (play) play.addEventListener('click', function () { stopped = !stopped; syncTimer(); });
-    gallery.addEventListener('focusin', function (event) { if (event.target !== play) stop(); });
-    gallery.querySelectorAll('.gallery-slide a').forEach(function (link) { link.addEventListener('click', stop); });
-    gallery.querySelectorAll('video').forEach(function (video) { video.addEventListener('pointerdown', stop); video.addEventListener('keydown', stop); });
-    document.addEventListener('visibilitychange', syncTimer);
-    window.addEventListener('hashchange', function () { if (location.hash === '#edit') stop(); });
-    motion.addEventListener('change', function (event) { if (event.matches) stop(); });
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; syncTimer(); }, {threshold:0.15});
-      observer.observe(gallery);
-    }
-    syncTimer();
-  }
-});
-
 /* Edit mode: open this page with #edit on the end of the address.
    Visitors never see any of this unless they add #edit themselves,
    and even then nothing is saved anywhere except a file they download. */
@@ -525,7 +353,7 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
     c.querySelectorAll('.project-gallery').forEach(function (gallery) {
       gallery.querySelectorAll('.gallery-slide').forEach(function (slide, i) { slide.hidden = i !== 0; });
       var slides = gallery.querySelectorAll('.gallery-slide');
-      var label = slides[0].getAttribute('data-label') || 'Finished map';
+      var label = slides[0]?.getAttribute('data-label') || 'Finished map';
       gallery.querySelector('.gallery-count').textContent = '1 / ' + slides.length + ' · ' + label;
     });
     if (!c.getAttribute('class')) c.removeAttribute('class');
@@ -564,13 +392,6 @@ document.querySelectorAll('.project-gallery').forEach(function (gallery) {
   bar.append(msg, dl, ex);
   document.body.appendChild(bar);
 })();
+
 </script>
-</body>
-</html>
-
-
-
-
-
-
-
+</body></html>
