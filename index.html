@@ -99,8 +99,8 @@
 </section>
 <section data-panel="experience" id="arsenal-experience"><div class="experience-heading"><div><span class="small">03</span><h2>Leadership</h2></div></div><div class="experience-list">
 
-<article><div class="experience-visual"><figure class="m"><img class="experience-photo" src="media/landuyt-team.jpg" alt="Landuyt Center team at a university entrepreneurship event" loading="lazy"></figure><div class="role-number">01 / ENTREPRENEURSHIP</div></div><div class="role-content"><h2>Landuyt Center<br>of Entrepreneurship</h2><h3>Team Lead</h3><time class="leadership-dates">January 2025 – Present</time><ul class="experience-highlights"><li>Lead 15 student employees across startup advising, data analytics, social media, and program operations.</li><li>Led the team organizing pitch workshops, startup office hours, and Demo Day for Cozad, UIUC’s largest startup competition, across 2025 and 2026.</li><li>The 2026 competition drew 750+ participants and offered $700K in available funding.</li></ul></div></article>
-<article><div class="experience-visual"><figure class="m"><img class="experience-photo" src="media/it-service-desk.jpg" alt="Computer lab and classroom technology at UIUC" loading="lazy"></figure><div class="role-number">02 / CAMPUS OPERATIONS</div></div><div class="role-content"><h2>IT Service Desk</h2><h3>Team Lead</h3><time class="leadership-dates">October 2025 – Present</time><ul class="experience-highlights"><li>Resolved 750+ hardware, software, and classroom support tickets before promotion to IT Support Team Lead.</li><li>Interviewed and trained 15 new hires; reviewed support tickets for technical accuracy.</li><li>Oversaw staffing and ticket assignments for 50 consultants across three locations.</li></ul></div></article>
+<article><div class="experience-visual"><figure class="m"><img class="experience-photo" src="media/landuyt-team.jpg" alt="Landuyt Center team at a university entrepreneurship event" loading="lazy"></figure><div class="role-number">01 / ENTREPRENEURSHIP</div></div><div class="role-content"><div class="leadership-role-heading"><h2>Landuyt Center<br>of Entrepreneurship</h2><time class="leadership-dates">January 2025 – Present</time></div><h3>Team Lead</h3><ul class="experience-highlights"><li>Lead 15 student employees across startup advising, data analytics, social media, and program operations.</li><li>Led the team organizing pitch workshops, startup office hours, and Demo Day for Cozad, UIUC’s largest startup competition, across 2025 and 2026.</li><li>The 2026 competition drew 750+ participants and offered $700K in available funding.</li></ul></div></article>
+<article><div class="experience-visual"><figure class="m"><img class="experience-photo" src="media/it-service-desk.jpg" alt="Computer lab and classroom technology at UIUC" loading="lazy"></figure><div class="role-number">02 / CAMPUS OPERATIONS</div></div><div class="role-content"><div class="leadership-role-heading"><h2>IT Service Desk</h2><time class="leadership-dates">October 2025 – Present</time></div><h3>Team Lead</h3><ul class="experience-highlights"><li>Resolved 750+ hardware, software, and classroom support tickets before promotion to IT Support Team Lead.</li><li>Interviewed and trained 15 new hires; reviewed support tickets for technical accuracy.</li><li>Oversaw staffing and ticket assignments for 50 consultants across three locations.</li></ul></div></article>
 </div></section>
 
 <footer><span>Anvesh Reddy</span><a href="mailto:anveshr2@illinois.edu">Contact ↗</a></footer>
@@ -208,6 +208,22 @@
 @keyframes gantry-conveyor{0%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:220}}
 #anv-arsenal>header.editorial-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:35px;align-items:center}#anv-arsenal .hero-copy{display:flex;flex-direction:column;gap:24px;min-width:0}#anv-arsenal>header h1{font-size:clamp(36px,5.4vw,76px)}#anv-arsenal #gantry-stacking-preview{--gantry-bg:#000;--gantry-ink:#eee;--gantry-muted:#999;--gantry-accent:#fff;width:100%;max-width:460px;padding:0;margin:0;align-self:center;background:#000}#anv-arsenal .gantry-pause{display:block;margin:5px auto 0;padding:10px 14px;min-height:44px;color:#999;font-size:11px;border:1px solid #333;border-radius:24px}#anv-arsenal #gantry-stacking-preview.is-paused *{animation-play-state:paused!important}#anv-arsenal .leadership-dates{display:block;margin:0 0 16px;font-size:13px;color:#aaa;line-height:1.6}@media(max-width:850px){#anv-arsenal>header.editorial-hero{grid-template-columns:1fr}#anv-arsenal>header h1{font-size:clamp(36px,7vw,76px)}#anv-arsenal #gantry-stacking-preview{max-width:350px;margin:0 auto}}
 </style>
+<style>
+#anv-arsenal .index{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));margin-left:auto;margin-right:auto}
+#anv-arsenal .index button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:20px 10px;width:100%;min-width:0}
+#anv-arsenal .index button span{display:block;align-self:center;text-align:center;width:100%}
+#anv-arsenal .leadership-role-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+#anv-arsenal .leadership-role-heading h2{margin:0 0 12px}
+#anv-arsenal .leadership-role-heading .leadership-dates{color:#fff;font-size:14px;white-space:nowrap;text-align:right;margin:7px 0 12px;line-height:1.5}
+#anv-arsenal #gantry-stacking-preview .rail{stroke-width:4;opacity:1}
+#anv-arsenal #gantry-stacking-preview .ground{stroke-width:4;opacity:.95;stroke-dasharray:13 10}
+#anv-arsenal #gantry-stacking-preview .carriage,#anv-arsenal #gantry-stacking-preview .block{stroke-width:3;opacity:1}
+#anv-arsenal #gantry-stacking-preview .mast{opacity:.85}
+#anv-arsenal .current-media{height:340px;width:100%;object-fit:contain}
+@media(min-width:1200px){#anv-arsenal .current-media{height:390px}}
+@media(max-width:600px){#anv-arsenal .index{grid-template-columns:repeat(2,minmax(0,1fr))}#anv-arsenal .index button{flex-direction:column;align-items:center;text-align:center}#anv-arsenal .current-media{height:280px}#anv-arsenal .leadership-role-heading{grid-template-columns:1fr;gap:0}#anv-arsenal .leadership-role-heading .leadership-dates{text-align:left;margin:0 0 12px}}
+</style>
+
 <script>
 (()=>{
 const root=document.getElementById('anv-arsenal'),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
