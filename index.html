@@ -32,7 +32,7 @@
 <section class="currently-at" aria-labelledby="current-heading">
 <div class="current-heading"><span class="small">01</span><h2 id="current-heading">Currently at</h2></div>
 <div class="current-grid">
-<article><figure class="m"><img class="current-media" src="media/portfolio-current-research.jpg" alt="ALOHA robot research preview"></figure><span class="small">RESEARCH</span><h3>Derek Hoiem<br>Computer Vision Lab</h3><p class="current-role">Undergraduate Researcher</p><p>Collecting ALOHA demonstrations and evaluating VLM-based reward labels for partially successful robot actions.</p><div class="current-tools">ALOHA · Teleoperation · VLM evaluation · Reward labeling</div><details><summary>Research details <span>+</span></summary><ul class="current-highlights"><li>Collecting teleoperated ALOHA demonstrations; manually reviewed 197 action segments across 65 manipulation rollouts.</li><li>Benchmarked four VLMs across 30 rollouts for partial-success reward labeling.</li><li>Measured 93.9% agreement between VLM segment labels and manual review on the 197-segment evaluation.</li><li>Set up cameras and supported workspace and leader-arm calibration for ALOHA teleoperated data collection.</li></ul></details></article>
+<article><figure class="m"><video id="research-video" class="current-media" src="media/vla-research.mp4" poster="media/portfolio-current-research.jpg" aria-label="ALOHA robot pick-and-place research demonstration" muted loop playsinline controls preload="metadata"></video></figure><span class="small">RESEARCH</span><h3>Derek Hoiem<br>Computer Vision Lab</h3><p class="current-role">Undergraduate Researcher</p><p>Collecting ALOHA demonstrations and evaluating VLM-based reward labels for partially successful robot actions.</p><div class="current-tools">ALOHA · Teleoperation · VLM evaluation · Reward labeling</div><details><summary>Research details <span>+</span></summary><ul class="current-highlights"><li>Collecting teleoperated ALOHA demonstrations; manually reviewed 197 action segments across 65 manipulation rollouts.</li><li>Benchmarked four VLMs across 30 rollouts for partial-success reward labeling.</li><li>Measured 93.9% agreement between VLM segment labels and manual review on the 197-segment evaluation.</li><li>Set up cameras and supported workspace and leader-arm calibration for ALOHA teleoperated data collection.</li></ul></details></article>
 <article><figure class="m"><img class="current-media" src="media/hand-images-coming-soon.png" alt="Hand project images to be added soon"></figure><span class="small">ROBOTICS</span><h3>SigRobotics</h3><p class="current-role">Booster K1 Mechanical Team Member</p><p>Designing a five-finger tendon-driven hand and a two-DOF differential wrist for the Booster K1 humanoid.</p><div class="current-tools">Fusion 360 · Tendon actuation · N20 gearmotors · Joint encoders</div><details><summary>Engineering details <span>+</span></summary><ul class="current-highlights"><li>Designing a five-finger tendon-driven hand targeting 15 N grip force and an 80 mm grasp span.</li><li>Designing and fabricating a two-DOF differential wrist in Fusion 360, targeting ±45° flexion/extension and ±20° lateral motion; simulating drive discs, universal-joint articulation, and ball-and-socket linkages to verify clearances.</li><li>Integrating N20 gearmotors, joint encoders, and tendon routing with palm, forearm, and electrical teams.</li><li>Developing bench tests targeting 0.5 kg retention for 30 seconds and 500 cycles, measuring grip stability and deflection.</li></ul></details></article>
 </div>
 </section>
@@ -503,4 +503,15 @@ root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();vi
 
 </script>
 <script>(()=>{const rig=document.getElementById('gantry-stacking-preview');const button=rig.querySelector('.gantry-pause');button.addEventListener('click',()=>{const paused=rig.classList.toggle('is-paused');button.textContent=paused?'Play animation':'Pause animation';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Play robot animation':'Pause robot animation');});})();</script>
+<script>
+(()=>{
+const video=document.getElementById('research-video');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let visible=false;
+function sync(){if(!visible||document.hidden||location.hash==='#edit'){video.pause();return;}if(!reduced.matches)video.play().catch(()=>{});}
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.2}).observe(video);
+document.addEventListener('visibilitychange',sync);
+reduced.addEventListener('change',()=>{if(reduced.matches)video.pause();else sync();});
+})();
+</script>
 </body></html>
