@@ -224,6 +224,24 @@
 @media(max-width:600px){#anv-arsenal .index{grid-template-columns:repeat(2,minmax(0,1fr))}#anv-arsenal .index button{flex-direction:column;align-items:center;text-align:center}#anv-arsenal .current-media{height:280px}#anv-arsenal .leadership-role-heading{grid-template-columns:1fr;gap:0}#anv-arsenal .leadership-role-heading .leadership-dates{text-align:left;margin:0 0 12px}}
 </style>
 
+<style>
+#anv-arsenal{--wide-preview:min(740px,calc(100vw - 90px))}
+#anv-arsenal .project-card.has-dual.selected{width:var(--wide-preview);left:calc(var(--wide-preview) / -2)}
+#anv-arsenal .project-card.has-dual .art{background:#080808}
+#anv-arsenal .project-card.has-dual.selected .gripper-video{width:50%;right:auto}
+#anv-arsenal .analysis-panel{display:none;position:absolute;left:50%;right:0;top:0;bottom:0;border-left:1px solid #333;background:#0a0a0a;padding:38px 12px 54px}
+#anv-arsenal .has-dual.selected .analysis-panel{display:block}
+#anv-arsenal .analysis-panel img{width:100%;height:100%;display:block;object-fit:contain}
+#anv-arsenal .analysis-heading{position:absolute;top:14px;left:16px;font-size:10px;letter-spacing:1px;color:#aaa}
+#anv-arsenal .analysis-caption{position:absolute;bottom:42px;left:14px;right:14px;font-size:11px;line-height:1.5;color:#ccc;text-align:center}
+#anv-arsenal .project-card.has-dual.selected .card-label{padding-top:20px}
+#anv-arsenal .gripper-motion-label{display:none;position:absolute;left:16px;top:14px;font-size:10px;letter-spacing:1px;color:#aaa;z-index:2}
+#anv-arsenal .has-dual.selected .gripper-motion-label{display:block}
+#anv-arsenal .project-card{transition:transform 850ms cubic-bezier(.22,.75,.2,1),width 650ms cubic-bezier(.22,.75,.2,1),left 650ms cubic-bezier(.22,.75,.2,1),opacity 700ms,border-color 700ms}
+@media(max-width:600px){#anv-arsenal{--wide-preview:calc(100vw - 70px)}#anv-arsenal.gripper-focused .stage{height:670px}#anv-arsenal .project-card.has-dual.selected{height:560px;top:-280px}#anv-arsenal .project-card.has-dual.selected .gripper-video{width:100%;height:50%;bottom:auto}#anv-arsenal .analysis-panel{left:0;top:50%;border-left:0;border-top:1px solid #333;padding:32px 10px 52px}#anv-arsenal .analysis-caption{bottom:37px;font-size:10px}#anv-arsenal .analysis-heading,#anv-arsenal .gripper-motion-label{font-size:9px}#anv-arsenal .card-label{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){#anv-arsenal .project-card{transition:none}}
+</style>
+
 <script>
 (()=>{
 const root=document.getElementById('anv-arsenal'),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
@@ -240,7 +258,7 @@ const mod=(x,n)=>(x%n+n)%n;
 function save(){}
 function stop(){clearTimeout(timer);timer=null;q('.progress>div').classList.remove('running');}
 function schedule(){stop();const running=onScreen&&!paused&&!hover&&!focused&&!document.hidden&&view==='work'&&items.length>1;q('.playback').textContent=paused?'▶':'Ⅱ';q('.playback').setAttribute('aria-label',paused?'Play automatic rotation':'Pause automatic rotation');root.style.setProperty('--duration',(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)+'s');q('.play-label').textContent=paused?'AUTO ROTATION PAUSED':hover||focused?'PAUSED WHILE EXPLORING':'AUTO ROTATING / '+(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)+' SECONDS';if(running){const bar=q('.progress>div');void bar.offsetWidth;bar.classList.add('running');timer=setTimeout(()=>go(1,false),(['gripper','drawing','exploration','walking'].includes(items[selected].id)?10:design.seconds)*1000);}}
-function render(){const angle=360/items.length;q('.rotor').style.transform='translateZ(calc(-1 * var(--radius))) rotateY('+(-step*angle)+'deg)';qa('.project-card').forEach((card,i)=>{const distance=Math.min(mod(i-selected,items.length),mod(selected-i,items.length));let offset=mod(i-selected,items.length);if(offset>items.length/2)offset-=items.length;const spread=matchMedia('(max-width:600px)').matches?185:305;card.style.transform='translateX('+(offset*spread)+'px) translateZ('+(distance===0?0:-155)+'px) rotateY('+(offset===0?0:offset>0?-32:32)+'deg) scale('+(distance===0?1:.87)+')';card.style.zIndex=String(10-distance); card.style.opacity=distance>1?'0':distance===0?'1':'.9';card.style.pointerEvents=distance>1?'none':'auto';card.disabled=distance>1;card.classList.toggle('selected',i===selected);card.setAttribute('aria-pressed',String(i===selected));});const p=items[selected];q('.context').textContent=p.context;q('.project-info h2').textContent=p.title;q('.description').textContent=p.copy;q('.tags').textContent=({"gripper":["Fusion 360","FEA","GD&T","3D printing"],"exploration":["ROS 2","RViz","Gazebo","Nav2","SLAM Toolbox"],"walking":["K1 Booster","Humanoid locomotion"],"hand":["Tendon actuation","Mechanism design","3D printing"],"drawing":["ROS","Python","OpenCV","Inverse kinematics"]})[p.id].join(' · ');q('.counter').textContent=String(selected+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');qa('.index button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));q('.project-detail').hidden=true;q('.explore').textContent='Explore project ↗';q('.previous').disabled=q('.next').disabled=items.length===1;schedule();}
+function render(){const angle=360/items.length;q('.rotor').style.transform='translateZ(calc(-1 * var(--radius))) rotateY('+(-step*angle)+'deg)';qa('.project-card').forEach((card,i)=>{const distance=Math.min(mod(i-selected,items.length),mod(selected-i,items.length));let offset=mod(i-selected,items.length);if(offset>items.length/2)offset-=items.length;const spread=matchMedia('(max-width:600px)').matches?185:(items[selected].id==='gripper'?480:305);card.style.transform='translateX('+(offset*spread)+'px) translateZ('+(distance===0?0:-155)+'px) rotateY('+(offset===0?0:offset>0?-32:32)+'deg) scale('+(distance===0?1:.87)+')';card.style.zIndex=String(10-distance); card.style.opacity=distance>1?'0':distance===0?'1':'.9';card.style.pointerEvents=distance>1?'none':'auto';card.disabled=distance>1;card.classList.toggle('selected',i===selected);card.setAttribute('aria-pressed',String(i===selected));});const p=items[selected];root.classList.toggle('gripper-focused',p.id==='gripper');q('.context').textContent=p.context;q('.project-info h2').textContent=p.title;q('.description').textContent=p.copy;q('.tags').textContent=({"gripper":["Fusion 360","FEA","GD&T","3D printing"],"exploration":["ROS 2","RViz","Gazebo","Nav2","SLAM Toolbox"],"walking":["K1 Booster","Humanoid locomotion"],"hand":["Tendon actuation","Mechanism design","3D printing"],"drawing":["ROS","Python","OpenCV","Inverse kinematics"]})[p.id].join(' · ');q('.counter').textContent=String(selected+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');qa('.index button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));q('.project-detail').hidden=true;q('.explore').textContent='Explore project ↗';q('.previous').disabled=q('.next').disabled=items.length===1;schedule();}
 function go(delta,user=true){step+=delta;selected=mod(step,items.length);render();if(user)save();}
 function pick(i){let d=mod(i-selected,items.length);if(d>items.length/2)d-=items.length;go(d);}
 function build(){stop();q('.rotor').replaceChildren();q('.index').replaceChildren();items.forEach((p,i)=>{const card=document.createElement('button');card.className='project-card';card.setAttribute('aria-label','Select '+p.title);card.style.transform='rotateY('+(i*360/items.length)+'deg) translateZ(var(--radius))';const art=document.createElement('div');art.className='art '+p.art;if(p.art==='hand')art.innerHTML='<strong>HUMANOID<br>HAND<small>CURRENTLY BUILDING</small></strong>';card.append(art);const label=document.createElement('div');label.className='card-label';const title=document.createElement('span');title.textContent=p.title;const number=document.createElement('span');number.textContent=String(i+1).padStart(2,'0');label.append(title,number);card.append(label);card.addEventListener('click',()=>pick(i));q('.rotor').append(card);const index=document.createElement('button');const num=document.createElement('span');num.textContent=String(i+1).padStart(2,'0');index.append(num,document.createTextNode(p.title));index.addEventListener('click',()=>pick(i));q('.index').append(index);});render();}
@@ -503,4 +521,25 @@ root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;clear();vi
 
 </script>
 <script>(()=>{const rig=document.getElementById('gantry-stacking-preview');const button=rig.querySelector('.gantry-pause');button.addEventListener('click',()=>{const paused=rig.classList.toggle('is-paused');button.textContent=paused?'Play animation':'Pause animation';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Play robot animation':'Pause robot animation');});})();</script>
+<script>
+(()=>{
+const root=document.getElementById('anv-arsenal');
+const slides=[{src:'media/gripper-stress-result.png',alt:'Von Mises stress analysis of the gripper jaw',caption:'Von Mises stress · max 5.877 MPa'},{src:'media/gripper-displacement-result.png',alt:'Total displacement analysis of the gripper jaw',caption:'Total displacement · max 0.352 mm'}];
+let art=null,panel=null,index=0,timer=null,active=false,paused=location.hash==='#edit'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clear(){clearTimeout(timer);timer=null;}
+function show(i){index=i;panel.querySelector('img').src=slides[i].src;panel.querySelector('img').alt=slides[i].alt;panel.querySelector('.analysis-caption').textContent=slides[i].caption;}
+function schedule(){clear();if(active&&!paused&&!document.hidden)timer=setTimeout(()=>{show((index+1)%slides.length);schedule();},5000);}
+function sync(){
+ const nextArt=root.querySelector('.art.gripper');if(!nextArt)return;
+ if(nextArt!==art){art=nextArt;art.closest('.project-card').classList.add('has-dual');panel=document.createElement('div');panel.className='analysis-panel';const heading=document.createElement('span');heading.className='analysis-heading';heading.textContent='FEA / ANALYSIS';const image=document.createElement('img');const caption=document.createElement('span');caption.className='analysis-caption';panel.append(heading,image,caption);art.append(panel);const motion=document.createElement('span');motion.className='gripper-motion-label';motion.textContent='PROTOTYPE / SIMULATION';art.append(motion);active=false;show(0);}
+ const next=art.closest('.project-card').classList.contains('selected')&&!root.querySelector('[data-panel=work]').hidden;
+ if(next!==active){active=next;if(active)show(0);schedule();}
+}
+new MutationObserver(sync).observe(root.querySelector('.rotor'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(root.querySelector('[data-panel=work]'),{attributes:true,attributeFilter:['hidden']});
+root.addEventListener('portfolio-playback',e=>{paused=e.detail.paused;schedule();});
+document.addEventListener('visibilitychange',schedule);sync();
+})();
+
+</script>
 </body></html>
