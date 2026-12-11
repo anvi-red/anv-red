@@ -98,7 +98,18 @@
 <div class="index" aria-label="Select a project"></div>
 </section>
 <section class="student-research" id="research" aria-labelledby="student-research-heading">
-  <div class="research-section-heading"><div><span class="small">03 / RESEARCH</span><h2 id="student-research-heading">Research</h2></div><p>High-school investigations · 2024</p></div>
+  <div class="research-section-heading"><div><span class="small">03 / RESEARCH</span><h2 id="student-research-heading">Research</h2></div><p>Robotics · Modeling · Experiments</p></div>
+  <article class="research-paper booster-research">
+    <a class="paper-preview" href="booster-payload.html" aria-label="Explore the Booster K1 locomotion and payload control project"><img src="media/booster-payload-poster.jpg" alt="Humanoid Walking Under Changing Backpack Payloads research poster, showing the backpack model, payload experiments, and walking results" loading="lazy"><span>Explore project ↗</span></a>
+    <div class="booster-research-copy">
+      <div class="paper-meta"><span>ROBOTICS · CS 498 RTU</span></div>
+      <h3><a href="booster-payload.html">Humanoid walking under<br>changing backpack payloads</a></h3>
+      <p class="paper-abstract">Fine-tuning a Booster K1 walking policy to handle cargo loading and removal, with a suspended backpack model and forward-walking evaluations at 4, 8, and 12 kg in simulation.</p>
+      <p class="paper-methods">Reinforcement learning · PPO · MuJoCo · Payload control</p>
+      <div class="paper-actions"><a class="paper-link" href="booster-payload.html">Explore project <span aria-hidden="true">↗</span></a></div>
+      <p class="paper-document-type">Videos, methods, results, failure analysis, and research poster</p>
+    </div>
+  </article>
   <div class="research-paper-grid">
     <article class="research-paper">
       <a class="paper-preview" href="media/solar-tracking-poster.pdf" target="_blank" rel="noopener" aria-label="View the solar-tracking research poster, PDF, opens in a new tab"><img src="media/solar-tracking-poster.jpg" width="1200" height="900" alt="Research poster with the solar tracking schedule, vector-plane equations, and a 3D panel visualization" loading="lazy"><span>View poster ↗</span></a>
@@ -129,6 +140,11 @@
 #anv-arsenal .research-section-heading>p{font-size:13px;color:#aaa;line-height:1.6;margin:0}
 #anv-arsenal .research-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 #anv-arsenal .research-paper{min-width:0}
+#anv-arsenal .booster-research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center;padding-bottom:48px;margin-bottom:48px;border-bottom:1px solid #292929}
+#anv-arsenal .booster-research-copy .paper-meta{margin-top:0}
+#anv-arsenal .booster-research .paper-abstract{min-height:0}
+#anv-arsenal .booster-research h3 a{color:inherit;text-decoration:none}
+@media(max-width:760px){#anv-arsenal .booster-research{grid-template-columns:1fr;gap:25px}}
 #anv-arsenal .paper-preview{display:block;position:relative;overflow:hidden;border-radius:5px;background:#151515;border:1px solid #333;aspect-ratio:4/3}
 #anv-arsenal .paper-preview img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
 #anv-arsenal .paper-preview>span{position:absolute;bottom:12px;right:12px;background:#000;color:#fff;border:1px solid #555;border-radius:30px;padding:10px 14px;font-size:12px;line-height:1.4}
