@@ -14,7 +14,7 @@ if (run('git', ['branch','--show-current'], true) !== 'main') throw new Error('P
 run(process.execPath, ['scripts/check.mjs']);
 run('git',['fetch','origin']);
 if (run('git',['rev-list','--count','HEAD..origin/main'],true) !== '0') throw new Error('GitHub has newer changes. Pull and review them before publishing.');
-const pages = ['index.html', 'communities.html'];
+const pages = ['index.html', 'communities.html', 'booster-payload.html'];
 const assets = [...new Set(pages.flatMap(page => [...readFileSync(resolve(root,page),'utf8').matchAll(/\b(?:src|href)="(media\/[^"?#]+)(?:[?#][^"]*)?"/g)].map(match=>match[1])))];
 run('git',['add','--',...pages,...assets,'resume.pdf','package.json','scripts','.github','README.md','AGENTS.md','.gitignore','wrangler.json']);
 const staged = spawnSync('git',['diff','--cached','--quiet'],{cwd:root});

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fail = message => { throw new Error(message); };
-for (const page of ['index.html', 'communities.html']) {
+for (const page of ['index.html', 'communities.html', 'booster-payload.html']) {
 const html = readFileSync(resolve(root, page), 'utf8');
 if (!/<!doctype html>/i.test(html)) fail('HTML doctype missing.');
 if ((html.match(/<h1[\s>]/gi) || []).length !== 1) fail('Expected one main heading.');
